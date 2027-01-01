@@ -144,6 +144,8 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
         (r"\bALG1\b|SHA-256\s*\\code\{9512509b|lock\\_ns", "Internal prototype label, SHA build prefix, or raw C variable name in prose"),
         (r"\\square", "QED hollow box \\square not used in PVLDB storage-engine papers (Terark-DS, TurboEngine, NV-SQL, Swan)"),
         (r"---", "Ambiguous em-dash placeholder cell in table; write explicit Ref. instead"),
+        (r"(?i)checkpointing\s+and\s+persistence", "Stiff redundant 'checkpointing and persistence' phrasing; use 'quantized WAL persistence'"),
+        (r"(?i)threadless\s+(?:persistent-writer\s+)?SQLite", "Coined 'threadless SQLite' phrasing; use 'embedded SQLite' and attribute threadlessness to connections/hosts"),
     ]
     for pat, reason in banned_patterns:
         m = re.search(pat, prose_tex)
