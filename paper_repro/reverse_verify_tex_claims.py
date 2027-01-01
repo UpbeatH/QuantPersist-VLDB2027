@@ -315,8 +315,9 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
 
         med_qp_2d = format(st.median([r["post_p99_ms"] for r in rq]), ".2f")
         tx_re = r"(?:\\texttimes(?:\{\})?|\\times\$?)"
-        sp_str = re.escape(f"{sp_1000:.1f}") + tx_re + r"\s*on\s*" + lbl_re + r"\s*\(\$?" + re.escape(med_qp_2d) + r"\$?~ms\)"
-        check_section_regex(f"abs_{tag}_rel_speedup", "abstract", f"S6A-{tag}", "paired_gmean", sp_1000, ".1f", sp_str)
+        abs_sp_str = re.escape(f"{sp_1000:.1f}") + tx_re + r"\s*on\s*" + lbl_re
+        sp_str = abs_sp_str + r"\s*\(\$?" + re.escape(med_qp_2d) + r"\$?~ms\)"
+        check_section_regex(f"abs_{tag}_rel_speedup", "abstract", f"S6A-{tag}", "paired_gmean", sp_1000, ".1f", abs_sp_str)
         check_section_regex(f"sec7_{tag}_rel_speedup", "sec7", f"S6A-{tag}", "paired_gmean", sp_1000, ".1f", sp_str)
         check_section_regex(f"sec4_{tag}_vs_64", "sec4", f"S6A-{tag}", "paired_gmean", sp_64, ".1f",
                             re.escape(f"{sp_64:.1f}") + r"(?:\\texttimes\}?|\\times\}?\$)\s*(?:over|below)\s*\\code\{STOCK-64\}")
@@ -344,7 +345,12 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
     dist_wal = sum(cuts[f"{a}-{m}-FULL-0"]["log_partial_only"] for a in distinct_arms for m in ("nvme", "dax"))
     dist_neither = sum(cuts[f"{a}-{m}-FULL-0"]["neither"] for a in distinct_arms for m in ("nvme", "dax"))
 
-    for sname in ("abstract", "sec1", "sec7"):
+    # Guard: PVLDB abstracts (Terark-DS, TurboEngine, Swan, FASTER-F2) never put empirical numbers in the pre-proposal problem/However turn
+    abs_pre_proposal = secs["abstract"].split("In this paper, we present QuantPersist")[0]
+    if re.search(r"\d", abs_pre_proposal):
+        raise AssertionError(f"Abstract pre-proposal/However section contains empirical digits: {abs_pre_proposal!r}")
+
+    for sname in ("sec1", "sec7"):
         check_section_regex(f"{sname}_qp_full_10k", sname, "CUT_ACCOUNTING.json", "exact_count", qp_full_n, "d",
                             r"10,000\s*simulated FULL tear draws and 120\s*\\code\{dm-flakey\}")
     qp_wal_tex = re.escape(f"{qp_wal_only:,}")
@@ -364,7 +370,8 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
     zipf_inc_64 = (gmean_ratio([x["written_pages"] for x in r2_zz["QP"]], b_z64) - 1.0) * 100.0
     for sname in ("abstract", "sec1", "sec4", "sec7"):
         check_section_regex(f"{sname}_r2_scan_vs_fc", sname, "v102_r2/R2E1-A-scan", "paired_gmean_3seed", sp_scan_fc, ".1f",
-                            re.escape(f"{sp_scan_fc:.1f}") + r"(?:\\texttimes(?:\{\})?|\\times)")
+                            r"(?<!\d)" + re.escape(f"{sp_scan_fc:.1f}") + r"(?:\\texttimes(?:\{\})?|\\times)")
+    for sname in ("sec1", "sec4", "sec7"):
         check_section_regex(f"{sname}_r2_zipf_vs_1000", sname, "v102_r2/R2E2-z990", "paired_gmean_pct", zipf_inc_1000, ".1f",
                             r"\+" + re.escape(f"{zipf_inc_1000:.1f}") + r"\\%")
         check_section_regex(f"{sname}_r2_zipf_vs_64", sname, "v102_r2/R2E2-z990", "paired_gmean_pct", zipf_inc_64, ".1f",
@@ -418,7 +425,7 @@ def run_mutation_selftest(raw_tex: str) -> int:
     mutations = [
         ("M1_abstract_single_16x_to_91x", raw_tex[:abs_s] + abs_b.replace("16.0\\texttimes", "91.0\\texttimes", 1) + raw_tex[abs_e:]),
         ("M2_abstract_dual_40x_to_16x", raw_tex[:abs_s] + abs_b.replace("40.0\\texttimes", "16.0\\texttimes", 1) + raw_tex[abs_e:]),
-        ("M3_abstract_full_10000_to_97000", raw_tex[:abs_s] + abs_b.replace("10,000", "97,000", 1) + raw_tex[abs_e:]),
+        ("M3_abstract_scan_89x_to_289x", raw_tex[:abs_s] + abs_b.replace("8.9\\texttimes", "28.9\\texttimes", 1) + raw_tex[abs_e:]),
         ("M4_table3_single_qp_swap_p99_p999", raw_tex[:t3_s] + t3_b.replace(
             "\\textbf{6.288~ms} & 1.429~ms & \\textbf{9.320~ms}",
             "\\textbf{9.320~ms} & 1.429~ms & \\textbf{6.288~ms}", 1) + raw_tex[t3_e:]),
