@@ -142,6 +142,7 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
         (r"\{607|\{101|607\.\.1301", "Raw internal random-seed ID list in manuscript prose or table captions"),
         (r"144\s*(?:of|/)\s*480|321\s*of\s*(?:the\s*)?673|30\s*A\s*cells\s*of\s*60|120\s*displayed\s*cells|56\s*of\s*176", "Internal lab batch / planned-cell ratio noise in prose or captions"),
         (r"\bALG1\b|SHA-256\s*\\code\{9512509b|lock\\_ns", "Internal prototype label, SHA build prefix, or raw C variable name in prose"),
+        (r"\\square", "QED hollow box \\square not used in PVLDB storage-engine papers (Terark-DS, TurboEngine, NV-SQL, Swan)"),
     ]
     for pat, reason in banned_patterns:
         m = re.search(pat, prose_tex)

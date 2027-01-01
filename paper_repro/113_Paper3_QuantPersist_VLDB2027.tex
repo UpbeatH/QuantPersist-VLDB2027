@@ -13,16 +13,28 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{multirow}
+\usepackage{enumitem}
 \usepackage{pifont}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
 
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{2pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\belowdisplayskip}{5pt plus 1.5pt minus 1.5pt}
+\setlist[itemize,enumerate]{topsep=3pt plus 1pt minus 1pt,partopsep=0pt,parsep=1pt,itemsep=2pt,leftmargin=*}
+\clubpenalty=150
+\widowpenalty=150
+\displaywidowpenalty=150
+
 \definecolor{okgreen}{HTML}{009E73}
 \definecolor{badred}{HTML}{D55E00}
-\definecolor{warnamber}{HTML}{C67D00}
 \newcommand{\cmark}{\textcolor{okgreen}{\ding{51}}}
 \newcommand{\xmark}{\textcolor{badred}{\ding{55}}}
-\newcommand{\pmark}{\textcolor{warnamber}{\textbf{$\triangle$}}}
 \urlstyle{rm}
 
 \begin{document}
@@ -95,6 +107,10 @@ SQLite coordinates WAL access via \code{WAL\_\allowbreak{}WRITE\_\allowbreak{}LO
 \paragraph{Why Threshold Tuning, \code{wal2}, and Last-Close Leave Cliffs Intact.}
 Lowering \code{wal\_autocheckpoint} from 1,000 to 64 triggers earlier flushes when no reader pins old frames, but while a long-lived reader holds $S$, inline PASSIVE calls cannot advance $F$ past $S$ as $M_{\mathrm{pub}} - F$ grows. Once all pinning readers end their snapshots and $S$ jumps to $M_{\mathrm{pub}}$, the next commit exceeding the threshold drains $(F, M_{\mathrm{pub}}]$ in one monolithic pass. SQLite's experimental \code{wal2} branch~\cite{ref38} alternates appends across \code{-wal} and \code{-wal2} to bound log growth under overlapping readers, yet once a pinning reader exits, inline auto-checkpointing still drains each accumulated log partition in large monolithic passes. Separately, when the last connection to a WAL database closes, \code{sqlite3WalClose} checkpoints the remaining WAL in one exclusive pass and unlinks the log~\cite{ref1} unless \code{SQLITE\_\allowbreak{}DBCONFIG\_\allowbreak{}NO\_\allowbreak{}CKPT\_\allowbreak{}ON\_\allowbreak{}CLOSE} is set. Because \code{sqlite3WalClose} bypasses \code{sqlite3\_wal\_hook}, inline step bounds apply to persistent writer connections that remain open across reader cycles rather than last-close teardown.
 
+\subsection{Post-Reader Checkpoint Dissection}
+
+Figure~\ref{fig:fig_p3_motivation_quantum} and Table~\ref{tab:s1_topologies} characterize post-reader behavior across three random seeds on a 4.0~GiB SQLite~3.51.3 B-tree (1,048,576 rows, 4~KiB pages, \code{FULL} durability, \code{\mbox{-DHAVE}\_\allowbreak{}FDATASYNC=1}) in a swap-free cgroup v2 container (768~MiB \code{memory.high}) at 200~tx/s with six 10~s reader pins, comparing open-loop arrival p99 in $[t_{\mathrm{rel}}, t_{\mathrm{rel}}+2\text{ s}]$ against same-run unpinned intervals.
+
 \begin{table}[t]
 \centering
 \caption{Unpinned vs.\ post-release arrival p99 across five deployment topologies (4.0~GiB B-tree, 200~tx/s, threshold 1,000, three seeds; \code{C} serializes one short-lived process at a time while a reader handle stays open).}
@@ -116,10 +132,6 @@ B50 (50~ms BG poll) & Idle / Scan & 1.15 / 1.16~ms & 0.93 / 0.99~ms \\
 \bottomrule
 \end{tabular*}
 \end{table}
-
-\subsection{Post-Reader Checkpoint Dissection}
-
-Figure~\ref{fig:fig_p3_motivation_quantum} and Table~\ref{tab:s1_topologies} characterize post-reader behavior across three random seeds on a 4.0~GiB SQLite~3.51.3 B-tree (1,048,576 rows, 4~KiB pages, \code{FULL} durability, \code{\mbox{-DHAVE}\_\allowbreak{}FDATASYNC=1}) in a swap-free cgroup v2 container (768~MiB \code{memory.high}) at 200~tx/s with six 10~s reader pins, comparing open-loop arrival p99 in $[t_{\mathrm{rel}}, t_{\mathrm{rel}}+2\text{ s}]$ against same-run unpinned intervals.
 
 \paragraph{Observation 1: Deployment Topology Boundary.}
 Table~\ref{tab:s1_topologies} and Figure~\ref{fig:fig_p3_motivation_quantum}(a) evaluate five writer and checkpointer topologies under idle pins and active full-table scans. A dedicated background thread polling \code{NOOP} and running \code{PASSIVE} every 4, 12, or 50~ms (\code{B4}--\code{B50}) holds post-release arrival p99 at 0.66--1.06~ms, matching 1.11--1.17~ms unpinned p99 within window variance; applications permitted to spawn a helper thread should therefore use one directly. Conversely, single-connection inline mode (\code{A}) jumps from 1.21--1.23~ms unpinned to 49.21~ms (37.8--50.7~ms) after an idle pin and 244.44~ms (240.2--254.3~ms) under an active scan. Serialized one-process-per-transaction mode (\code{C}, with an open reader handle avoiding last-close cleanup) jumps from 1.90--1.92~ms to 16.02~ms (15.5--19.0~ms) and 250.28~ms (239.9--251.2~ms), whereas admitting concurrent writer processes masks single-caller checkpoint drains across sibling writers (\S\ref{sec:eval_write}).
@@ -310,7 +322,7 @@ To separate essential mechanisms from secondary design choices, we construct six
 \begin{enumerate}
 \item \code{STOCK}: Unmodified \code{walCheckpoint} in PASSIVE mode, sorting \code{WalIterator} index segments from the segment containing $F{+}1$ up to $M_{\mathrm{pub}}$ (up to 4,096 frames per segment), copying $(F, S]$ in one pass, and syncing \code{pDbFd} only when $S = M_{\mathrm{pub}}$.
 \item \code{BOUND}: Clamps \code{mxSafeFrame} to $\min(S, F + Q)$ before \code{walIteratorInit}, retaining stock's deferred sync rule (syncing \code{pDbFd} only when $T = M_{\mathrm{pub}}$).
-\item BOUND+\allowbreak{}SYNC: Extends \code{BOUND} by calling \code{sqlite3\allowbreak{}OsSync}(\code{pDbFd}) on every advancing partial step $T > F$ before publishing $\code{nBackfill} \leftarrow T$, while still running unmodified \code{walIteratorInit}.
+\item BOUND+\allowbreak{}SYNC: Extends \code{BOUND} by calling \code{sqlite3\allowbreak{}Os\allowbreak{}Sync(\allowbreak{}pDbFd)} on every advancing partial step $T > F$ before publishing $\code{nBackfill} \leftarrow T$, while still running unmodified \code{walIteratorInit}.
 \item \code{Frame-Clamp}: Extends BOUND+\allowbreak{}SYNC by clamping $\code{iLast} = \min(M_{\mathrm{pub}}, \text{ceiling})$ inside \code{walIteratorInit}, stopping segment construction at $T$ so each step re-sorts at most one extra 4,096-frame segment containing $F{+}1$.
 \item \code{Async-Hint}: Replaces \code{Frame-Clamp}'s intermediate blocking \code{fdatasync} with asynchronous \code{sync\_file\_range}(\code{fd}, 0, 0, \code{SYNC\_\allowbreak{}FILE\_\allowbreak{}RANGE\_\allowbreak{}WRITE}), reserving blocking \code{fdatasync} for $T = M_{\mathrm{pub}}$ as a diagnostic control.
 \item \code{QuantPersist}: Jointly replaces \code{walIteratorInit} with a direct batched header scanner above $F$, commit-aligned target selection, certified same-handle \code{FULL} WAL-sync skipping, error-preserving frontier publication, and monotonic \code{nBackfillAttempted} progression (Algorithm~1). Because moving from \code{Frame-Clamp} to \code{QuantPersist} changes scanning, commit alignment, and same-handle WAL barrier elision together, their net difference reflects that combined package.
@@ -372,9 +384,9 @@ On line~11, \code{durableFrontier(pWal)} queries a mutex-guarded 64-slot process
 \label{sec:design_crash}
 
 \paragraph{Monotonic Progress Across \code{walIndexRecover}.}
-After an unclean shutdown, rebuilding \code{-shm} in stock \code{walIndexRecover} sets:
+After an unclean shutdown, rebuilding \code{-shm} in stock \code{walIndexRecover} resets \code{pInfo}:
 \begin{equation}
-\code{pInfo->nBackfill} = 0, \quad \code{pInfo->nBackfillAttempted} = \code{mxFrame}.
+\code{nBackfill} = 0, \qquad \code{nBackfillAttempted} = \code{mxFrame}.
 \label{eq:recover_state}
 \end{equation}
 Stock \code{walCheckpoint} ignores \code{nBackfillAttempted}, whereas an unfixed frontier guard that rejects $\code{nBackfillAttempted} > F$ as corruption returns \code{SQLITE\_ABORT} on every post-recovery PASSIVE call. Under matching \code{aSalt} and exclusive \code{WAL\_\allowbreak{}CKPT\_\allowbreak{}LOCK} plus \code{WAL\_\allowbreak{}READ\_\allowbreak{}LOCK(0)}, $\code{nBackfillAttempted} > F$ simply reflects pre-crash or interrupted writes before WAL reset; because frames $(0, M_{\mathrm{dur}}]$ remain unrecycled, re-copying $(F, T]$ into \code{db\_fd} is idempotent while live readers consult $(F, R_r]$ in \code{-shm}. Line~12 updates $\code{nBackfillAttempted} \leftarrow \max(\code{nBackfillAttempted}, T)$ monotonically in our mainline C implementation, draining recovered logs cleanly (\S\ref{sec:eval_crash}).
@@ -401,17 +413,17 @@ W4: Publish & Synced $(F, T]$; $\code{nBackfill} \in \{F, T\}$ & Restart rebuild
 \paragraph{Proposition 1 (Same-Generation Recovery and Publication Safety).}
 \emph{Assume an unrecycled WAL generation with intact underlying media, stock SQLite lock and \code{-shm} protocols, durable OS/PMEM sync barriers, and accessible \code{db\_fd} and \code{wal\_fd} at recovery. If a runtime I/O error (without media loss) or crash occurs in W1--W4 (Table~\ref{tab:p3_crash}): (i) under \code{PRAGMA synchronous=FULL} on Single-NVMe, Dual-NVMe (after relocating the split WAL), or mapped \code{fsdax} where all writers execute \code{FULL}, stock recovery reconstructs a transactionally consistent prefix containing every acknowledged commit ($M_{\mathrm{dur}} \ge M_{\mathrm{ack}}$); and (ii) on a block-device WAL under \code{PRAGMA synchronous=NORMAL}, recovery reconstructs a valid committed prefix $M_{\mathrm{dur}} \le M_{\mathrm{log}}$ without B-tree structural corruption.}
 
-\emph{Proof.} Any runtime error in W1--W3 jumps to \textsc{Cleanup} before line~17 updates \code{nBackfill}, while exclusive \code{WAL\_\allowbreak{}READ\_\allowbreak{}LOCK(0)} prevents DB-only readers from observing in-flight W3 page writes and snapshot readers with $R_r \ge S \ge T > F$ resolve modified pages in $(F, R_r]$ via \code{-shm}. Before W3 writes any page in $(F, T]$, durability of WAL frames up to $T \le S \le M_{\mathrm{pub}}$ holds in three cases: for single-handle \code{FULL}, \code{durableFrontier} certifies frames already synced at commit; for two-connection \code{FULL} on mapped \code{fsdax} (such as \code{Optane-DAX + B12}), SQLite's \code{walEndWriteTransaction} executes \code{xSync(pWalFd)} (\code{CLWB}+\code{SFENCE} on the writer handle) \emph{before} publishing \code{mxFrame} in \code{-shm}, so every frame $\le M_{\mathrm{pub}}$ visible to the checkpointer is already in the PMEM persistence domain; and for block-device \code{NORMAL} (or uncertified handles), line~11's \code{sqlite3OsSync(pWalFd)} flushes the shared kernel page cache through $T$ ($M_{\mathrm{dur}} \ge T$). Because frame-1 reset has not occurred, restart ignores stale \code{-shm} and runs \code{walIndexRecover} from frame~1 through the last checksum-valid commit $M_{\mathrm{dur}} \le M_{\mathrm{log}}$, masking any partial W3 B-tree writes and allowing idempotent re-draining.\hfill$\square$
+\emph{Proof.} Any runtime error in W1--W3 jumps to \textsc{Cleanup} before line~17 updates \code{nBackfill}, while exclusive \code{WAL\_\allowbreak{}READ\_\allowbreak{}LOCK(0)} prevents DB-only readers from observing in-flight W3 page writes and snapshot readers with $R_r \ge S \ge T > F$ resolve modified pages in $(F, R_r]$ via \code{-shm}. Before W3 writes any page in $(F, T]$, durability of WAL frames up to $T \le S \le M_{\mathrm{pub}}$ holds in three cases: for single-handle \code{FULL}, \code{durableFrontier} certifies frames already synced at commit; for two-connection \code{FULL} on mapped \code{fsdax} (such as \code{Optane-DAX + B12}), SQLite's \code{walEndWriteTransaction} executes \code{xSync(pWalFd)} (\code{CLWB}+\code{SFENCE} on the writer handle) \emph{before} publishing \code{mxFrame} in \code{-shm}, so every frame $\le M_{\mathrm{pub}}$ visible to the checkpointer is already in the PMEM persistence domain; and for block-device \code{NORMAL} (or uncertified handles), line~11's \code{sqlite3OsSync(pWalFd)} flushes the shared kernel page cache through $T$ ($M_{\mathrm{dur}} \ge T$). Because frame-1 reset has not occurred, restart ignores stale \code{-shm} and runs \code{walIndexRecover} from frame~1 through the last checksum-valid commit $M_{\mathrm{dur}} \le M_{\mathrm{log}}$, masking any partial W3 B-tree writes and allowing idempotent re-draining.
 
 \paragraph{Proposition 2 (Advancing-Step Bound).}
 \emph{Let $D = M_0 - F_0 \ge 1$ be a committed backlog ($M_0$ a commit frame) with $S \ge M_0$, no new appends or salt resets, each transaction spanning $\le 1{,}048{,}576$ frames, and repeated error-free invocations acquiring \code{WAL\_\allowbreak{}CKPT\_\allowbreak{}LOCK} with budget $1 \le Q_{\min} \le Q_t \le 1{,}024$. Counting advancing steps, \code{Frame-Clamp} drains $D$ in at most $\lceil D / Q_{\min}\rceil$ steps, and \code{QuantPersist} drains $D$ in at most}
 \begin{equation}
-K \;\le\; 2\left\lfloor \frac{D}{Q_{\min} + 1} \right\rfloor + \mathbb{I}\!\left[D \bmod (Q_{\min} + 1) > 0\right] \;\le\; 2\left\lfloor \frac{D}{Q_{\min} + 1} \right\rfloor + 1
+K \;\le\; 2\left\lfloor \frac{D}{Q_{\min} + 1} \right\rfloor + \mathbb{I}\!\left[D \bmod (Q_{\min} + 1) > 0\right]
 \label{eq:drain_bound}
 \end{equation}
-\emph{advancing steps (attained by transaction sizes $1, Q_{\min}, 1, Q_{\min}, \dots$, plus a final transaction of size $r$ when $r = D \bmod (Q_{\min}+1) > 0$).}
+\emph{advancing steps ($\le 2\lfloor D/(Q_{\min}+1)\rfloor + 1$, attained by transaction sizes $1, Q_{\min}, 1, Q_{\min}, \dots$, plus a final transaction of size $r$ when $r = D \bmod (Q_{\min}+1) > 0$).}
 
-\emph{Proof.} For any non-terminal step from $F$ to $T < M_0$, either $(F, F+Q_t]$ contains a commit, making $T$ the last such commit so the next commit (and next step's $T'$) exceeds $F + Q_t \ge F + Q_{\min}$, or $T = T_{\mathrm{over}} > F + Q_{\min}$ directly. Thus every two consecutive steps advance by at least $Q_{\min} + 1$ frames. Writing $D = m(Q_{\min} + 1) + r$ with $0 \le r \le Q_{\min}$, an even $K = 2k$ satisfies $k(Q_{\min}+1) \le D \Rightarrow k \le m \Rightarrow K \le 2m$; an odd $K = 2k + 1$ advances at least $k(Q_{\min}+1) + 1 \le m(Q_{\min}+1) + r$, so $k \le m - 1$ when $r = 0$ ($K \le 2m - 1 < 2m$) and $k \le m$ when $r > 0$ ($K \le 2m + 1$). Note that Eq.~\eqref{eq:drain_bound} bounds advancing calls rather than wall-clock drain latency; if no commits arrive after reader exit, an explicit checkpoint call or connection close must drive remaining steps.\hfill$\square$
+\emph{Proof.} For any non-terminal step from $F$ to $T < M_0$, either $(F, F+Q_t]$ contains a commit, making $T$ the last such commit so the next commit (and next step's $T'$) exceeds $F + Q_t \ge F + Q_{\min}$, or $T = T_{\mathrm{over}} > F + Q_{\min}$ directly. Thus every two consecutive steps advance by at least $Q_{\min} + 1$ frames. Writing $D = m(Q_{\min} + 1) + r$ with $0 \le r \le Q_{\min}$, an even $K = 2k$ satisfies $k(Q_{\min}+1) \le D \Rightarrow k \le m \Rightarrow K \le 2m$; an odd $K = 2k + 1$ advances at least $k(Q_{\min}+1) + 1 \le m(Q_{\min}+1) + r$, so $k \le m - 1$ when $r = 0$ ($K \le 2m - 1 < 2m$) and $k \le m$ when $r > 0$ ($K \le 2m + 1$). Note that Eq.~\eqref{eq:drain_bound} bounds advancing calls rather than wall-clock drain latency; if no commits arrive after reader exit, an explicit checkpoint call or connection close must drive remaining steps.
 
 \subsection{Dual-Mode WAL VFS Isolation}
 \label{sec:design_vfs}
@@ -469,14 +481,6 @@ All experiments run on a dual-socket Intel Xeon Gold~5320 server (52 cores / 104
 \end{tabular*}
 \end{table*}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig_p3_s6a_16gib_media.pdf}
-\Description{Three-panel double-column log-scale bar and 8-seed scatter plot of 16.0 GiB post-release arrival p99 across Single-NVMe, Dual-NVMe, and Optane-DAX storage tiers.}
-\caption{End-to-end 16.0~GiB post-release arrival p99 at 468~tx/s ($n=8$ seeds) across Single-NVMe (a), Dual-NVMe Split WAL (b), and Optane-DAX WAL (c); circles show per-seed medians and parentheses report paired geometric speedups vs.\ \code{STOCK-1000}.}
-\label{fig:fig_p3_s6a_16gib}
-\end{figure*}
-
 \paragraph{Workloads and Datasets.}
 All single-WAL builds compile SQLite~3.51.3 with \code{gcc -O2 \mbox{-DHAVE}\_\allowbreak{}FDATASYNC=1} (plus \code{\mbox{-UHAVE}\_\allowbreak{}FDATASYNC} builds solely for \S\ref{sec:eval_write}'s \code{fsync} attribution), \code{PRAGMA synchronous=FULL}, 32~MiB user page cache (\code{cache\_size=-32768}), and \code{mmap\_size=0}. Each transaction updates three keys (3,960~B row payload, appending three 4~KiB WAL frames). Swap is disabled (\code{memory.swap.max=0}) and every run starts cold under out-of-cache cgroup v2 limits (about 19\% RAM-to-data ratio): a \textbf{4.0~GiB B-tree} (1,048,576 rows, 768~MiB \code{memory.high} / 1.5~GiB \code{memory.max}) for component ablation, rate scaling, write attribution, and 16-process tests, and a \textbf{16.0~GiB B-tree} (4,194,304 rows, 3.0~GiB \code{memory.high} / 6.0~GiB \code{memory.max}) for held-out multi-tier benchmarks at 468~tx/s (uniform keys touching 131.9k--136.8k distinct leaf keys, or 3.1\%--3.3\% of rows per run) as well as active full-table scan and Knuth-permuted Zipf~$\theta{=}0.99$ skew evaluations at 200~tx/s.
 
@@ -494,6 +498,14 @@ Table~\ref{tab:s6a_16gib} and Figure~\ref{fig:fig_p3_s6a_16gib} evaluate \code{Q
 \paragraph{Why Threshold Tuning and \code{wal2} Stall After Pin Release.}
 Across all three storage tiers, \code{STOCK-1000} incurs 90.41--111.43~ms post-release arrival p99 (90.76--115.53~ms run p99.9). Lowering the threshold to 64 (\code{STOCK-64}) leaves post-release p99 at 85.23--108.47~ms (0.936\texttimes{}--0.975\texttimes{}, $p \ge 0.164$) while raising foreground commit p99 to 0.770--0.801~ms. Upstream \code{wal2} reduces steady whole-run arrival p99 to 1.330--1.393~ms, yet post-release p99 remains 70.55--84.80~ms (77.37--93.93~ms run p99.9) because releasing the pin exposes roughly 14,000 accumulated frames (4,680 three-frame commits) that \code{wal2} drains in two large inline passes of roughly 7,020 pages each.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_p3_s6a_16gib_media.pdf}
+\Description{Three-panel double-column log-scale bar and 8-seed scatter plot of 16.0 GiB post-release arrival p99 across Single-NVMe, Dual-NVMe, and Optane-DAX storage tiers.}
+\caption{End-to-end 16.0~GiB post-release arrival p99 at 468~tx/s ($n=8$ seeds) across Single-NVMe (a), Dual-NVMe Split WAL (b), and Optane-DAX WAL (c); circles show per-seed medians and parentheses report paired geometric speedups vs.\ \code{STOCK-1000}.}
+\label{fig:fig_p3_s6a_16gib}
+\end{figure*}
+
 \paragraph{Multi-Tier Post-Release Gains and Foreground Trade-Offs.}
 \code{QuantPersist} ($Q = 256$) reduces 2~s post-release arrival p99 and run arrival p99.9 on every held-out seed across all three tiers (raw $p = 0.00781$; Holm-adjusted $p = 0.0234$), trading bounded foreground commit cost and a modest whole-run p99 increase over \code{wal2}:
 \begin{enumerate}
@@ -501,6 +513,9 @@ Across all three storage tiers, \code{STOCK-1000} incurs 90.41--111.43~ms post-r
 \item \emph{Dual-NVMe Split WAL:} Isolating \code{wal\_fd} onto the second NVMe volume lowers post-release p99 to \textbf{2.35~ms} (2.08--3.42~ms across seeds; worst-pin median 6.92~ms, with 2 of 48 pins exceeding 10~ms up to 18.74~ms), delivering \textbf{40.0\texttimes} over \code{STOCK-1000}, \textbf{37.4\texttimes} over \code{STOCK-64}, and \textbf{29.2\texttimes} over \code{wal2}. Run p99.9 falls to 4.88~ms (16.7\texttimes{} below \code{wal2}), while run arrival p99 increases by 7.5\% vs.\ \code{wal2} (1.500 vs.\ 1.393~ms) and commit p99 rises from 0.420 to 1.120~ms (2.6\texttimes{}). Amortized step times match Single-NVMe (1.61 vs.\ 1.62~ms), indicating that separating WAL appends onto an independent queue and \code{XFS} volume reduces service-time variance near 0.92--0.94 occupancy.
 \item \emph{Optane-DAX WAL:} Mapping the WAL on \code{fsdax} lowers post-release p99 from 111.43 to \textbf{7.10~ms} (worst-pin median 15.33~ms, with 17 of 48 pins exceeding 10~ms up to 19.18~ms), yielding \textbf{15.3\texttimes} over \code{STOCK-1000}, \textbf{14.7\texttimes} over \code{STOCK-64}, and \textbf{11.8\texttimes} over \code{wal2} (run p99.9 13.78~ms, 7.9\texttimes{} below \code{wal2}). Run arrival p99 increases by 6.0\% vs.\ \code{wal2} (1.405 vs.\ 1.330~ms) and commit p99 rises from 0.063 to 0.998~ms (15.9\texttimes{} vs.\ \code{STOCK-1000}). Reading 260~KiB header batches from \code{fsdax} takes 0.44~ms/step versus 0.15~ms on NVMe because block-device batch reads warm the OS page cache for subsequent page copies, whereas \code{fsdax} bypasses the page cache on both reads. Across all three media, inline \code{QuantPersist} closes 93.8\%--98.4\% of the post-release latency gap toward background \code{B12} (0.624--0.765~ms).
 \end{enumerate}
+
+\paragraph{Active Full-Table Scan Separation.}
+Table~\ref{tab:r2_16g_scan_skew}A compares idle snapshots against active 16.0~GiB sequential table scans on Single-NVMe at 200~tx/s. Under idle snapshots, \code{QuantPersist} (4.47~ms) outperforms \code{STOCK-1000} (42.90~ms, 9.0\texttimes{}), \code{STOCK-64} (40.91~ms, 9.8\texttimes{}), and \code{wal2} (52.74~ms, 11.9\texttimes{}) on every seed, while overlapping \code{Frame-Clamp} (4.50~ms) because roughly 8~MiB of recent WAL frames remain cached in RAM (1.42 vs.\ 1.45~ms/step page copy). When a concurrent 16.0~GiB scan evicts the 3.0~GiB page cache, stock and \code{wal2} climb to 147.95--159.16~ms and \code{Frame-Clamp} degrades to 37.44~ms: consulting \code{-shm} (0.19~ms/step) leaves \code{Frame-Clamp}'s ascending-\code{pgno} copy loop issuing scattered cold 4~KiB WAL reads (4.55~ms/step). By contrast, sequential 260~KiB 64-frame WAL prefetching (0.50~ms/step) in \code{QuantPersist} cuts copy I/O to 1.24~ms/step and holds post-release p99 to \textbf{4.28~ms}, outperforming \code{Frame-Clamp} by 8.9\texttimes{} and stock/\code{wal2} by 34.3\texttimes{}--36.4\texttimes{} (serialized 1-process \code{C}-scan similarly separates 4.31~ms on \code{QuantPersist} from 55.14~ms on \code{Frame-Clamp}, 13.5\texttimes{}, and 158.88--160.59~ms on stock/\code{wal2}).
 
 \begin{table}[t]
 \centering
@@ -529,9 +544,6 @@ Frame-Clamp & 12,696 & 3.95 (3.8--4.0) & 10,963 & 1.253\texttimes\ / 1.116\textt
 \bottomrule
 \end{tabular*}
 \end{table}
-
-\paragraph{Active Full-Table Scan Separation.}
-Table~\ref{tab:r2_16g_scan_skew}A compares idle snapshots against active 16.0~GiB sequential table scans on Single-NVMe at 200~tx/s. Under idle snapshots, \code{QuantPersist} (4.47~ms) outperforms \code{STOCK-1000} (42.90~ms, 9.0\texttimes{}), \code{STOCK-64} (40.91~ms, 9.8\texttimes{}), and \code{wal2} (52.74~ms, 11.9\texttimes{}) on every seed, while overlapping \code{Frame-Clamp} (4.50~ms) because roughly 8~MiB of recent WAL frames remain cached in RAM (1.42 vs.\ 1.45~ms/step page copy). When a concurrent 16.0~GiB scan evicts the 3.0~GiB page cache, stock and \code{wal2} climb to 147.95--159.16~ms and \code{Frame-Clamp} degrades to 37.44~ms: consulting \code{-shm} (0.19~ms/step) leaves \code{Frame-Clamp}'s ascending-\code{pgno} copy loop issuing scattered cold 4~KiB WAL reads (4.55~ms/step). By contrast, sequential 260~KiB 64-frame WAL prefetching (0.50~ms/step) in \code{QuantPersist} cuts copy I/O to 1.24~ms/step and holds post-release p99 to \textbf{4.28~ms}, outperforming \code{Frame-Clamp} by 8.9\texttimes{} and stock/\code{wal2} by 34.3\texttimes{}--36.4\texttimes{} (serialized 1-process \code{C}-scan similarly separates 4.31~ms on \code{QuantPersist} from 55.14~ms on \code{Frame-Clamp}, 13.5\texttimes{}, and 158.88--160.59~ms on stock/\code{wal2}).
 
 \begin{table}[t]
 \centering
@@ -570,7 +582,7 @@ Table~\ref{tab:s2_ablation} isolates the contribution of each mechanism inside M
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.94\columnwidth]{figures/fig_p3_rate_and_adapt.pdf}
+\includegraphics[width=0.87\columnwidth]{figures/fig_p3_rate_and_adapt.pdf}
 \Description{Two-panel single-column plot showing post-release p99 across offered arrival rates from 50 to 1600 tx/s and unclipped static constant-cost forecast vs empirical conditional step load crossing.}
 \caption{Arrival-rate scaling across 50--1,600~tx/s (three seeds): post-release arrival p99 (a), and static constant-cost forecast (263.5~tx/s) vs.\ empirical conditional step-load crossing (467.9~tx/s) (b).}
 \label{fig:fig_p3_rate_and_adapt}
@@ -608,7 +620,7 @@ Table~\ref{tab:s2_ablation} isolates the contribution of each mechanism inside M
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.94\columnwidth]{figures/fig_p3_write_and_concurrency.pdf}
+\includegraphics[width=0.87\columnwidth]{figures/fig_p3_write_and_concurrency.pdf}
 \Description{Two-panel single-column plot showing primary NVMe B-tree database vs ext4 journal write attribution under uniform keys and 16-process short-lived writer concurrency latency.}
 \caption{Primary-NVMe extent vs.\ journal writes under uniform keys with split WAL (a), and 16-process concurrent short-lived writer latency ($n=8$ seeds) (b).}
 \label{fig:fig_p3_write_and_concurrency}
@@ -631,7 +643,7 @@ Table~\ref{tab:s5_s6b}B and Figure~\ref{fig:fig_p3_write_and_concurrency}(b) eva
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.94\columnwidth]{figures/fig_p3_durability_audit.pdf}
+\includegraphics[width=0.87\columnwidth]{figures/fig_p3_durability_audit.pdf}
 \Description{Two-panel single-column durability audit plot showing post-recovery 6075-frame drain liveness and single-policy QuantPersist simulated tear-draw plus dm-flakey block write-cut trial outcomes.}
 \caption{Post-crash liveness across 6,075 recovered frames (a), and \code{QuantPersist} ($Q{=}256$) simulated tear-draw plus \code{dm-flakey} write-cut audit verified by stock \code{/usr/bin/sqlite3} (b).}
 \label{fig:fig_p3_durability_audit}
@@ -656,7 +668,7 @@ SQLite RBU (STAGE\_CKPT)~\cite{ref11} & SQLite (non-WAL) & 1 page/call, holds wr
 WALDIO, SQLite/SSL, DASH~\cite{ref24,ref42,ref43} & SQLite 3.x & Direct-IO WAL, statement log, or shadowing & \cmark & Not eval.\ (16~GiB) & \xmark & \cmark \\
 NVWAL, SQLite/PPL~\cite{ref12,ref26} & SQLite 3.x & Byte-level or per-page NVM logging & \cmark & Not eval.\ (16~GiB) & \xmark & \cmark \\
 ARIES~\cite{ref9}, PG~\cite{ref2}, CPR~\cite{ref31} & Client-server DB & Fuzzy LSN table~\cite{ref9}, BG pacing~\cite{ref2}, async prefix~\cite{ref31} & \xmark & N/A (server DB) & N/A & \cmark \\
-MemSnap~\cite{ref13}, SILK/ADOC~\cite{ref3,ref5} & Custom VM / LSM & Kernel VM $\mu$Ckpt~\cite{ref13} or BG LSM compaction~\cite{ref3,ref5} & \xmark\ / \pmark & N/A (VM / LSM) & N/A & \xmark\ / \cmark \\
+MemSnap~\cite{ref13}, SILK/ADOC~\cite{ref3,ref5} & Custom VM / LSM & Kernel VM $\mu$Ckpt~\cite{ref13} or BG LSM compaction~\cite{ref3,ref5} & \cmark\ / \xmark & N/A (VM / LSM) & N/A & \xmark\ / \cmark \\
 \midrule
 Frame-Clamp ($Q{=}256$, \S\ref{sec:design_quantum}) & SQLite 3.51.3 & Clamped WalIterator (4,096-fr seg.) + per-step sync & \cmark & 4.50 / 37.4~ms (200/s)\textsuperscript{$\dagger$} & \cmark & \cmark \\
 \textbf{QuantPersist ($Q{=}256$)} & \textbf{SQLite 3.51.3} & \textbf{Direct $(F, T]$ header scan + per-step fdatasync} & \cmark & \textbf{2.35--7.10~ms} (4.47 / 4.28\textsuperscript{$\dagger$}) & \cmark & \cmark \\
@@ -725,7 +737,6 @@ We presented QuantPersist, a quantized WAL checkpointing and persistence design 
 \bibitem{ref24} Wongun Lee, Keonwoo Lee, Hankeun Son, Wook-Hee Kim, Beomseok Nam, and Youjip Won. WALDIO: Eliminating the Filesystem Journaling in Resolving the Journaling of Journal Anomaly. In \textit{Proceedings of the 2015 USENIX Annual Technical Conference (ATC)}, pages 235--247, 2015.
 \bibitem{ref25} Changman Lee, Dongho Sim, Jooyoung Hwang, and Sangyeun Cho. F2FS: A New File System for Flash Storage. In \textit{Proceedings of the 13th USENIX Conference on File and Storage Technologies (FAST)}, pages 273--286, 2015.
 \bibitem{ref26} Gihwan Oh, Sangchul Kim, Sang-Won Lee, and Bongki Moon. SQLite Optimization with Phase Change Memory for Mobile Applications. \textit{Proceedings of the VLDB Endowment (PVLDB)}, 8(12):1454--1465, 2015.
-\balance
 \bibitem{ref27} Woon-Hak Kang, Sang-Won Lee, Bongki Moon, Yang-Suk Kee, and Moonwook Oh. Durable Write Cache in Flash Memory SSD for Relational and NoSQL Databases. In \textit{Proceedings of the 2014 ACM SIGMOD International Conference on Management of Data}, pages 529--540, 2014.
 \bibitem{ref28} Russell Sears and Raghu Ramakrishnan. bLSM: A General Purpose Log Structured Merge Tree. In \textit{Proceedings of the 2012 ACM SIGMOD International Conference on Management of Data}, pages 217--228, 2012.
 \bibitem{ref29} Chen Luo and Michael J. Carey. On Performance Stability in LSM-based Storage Systems. \textit{Proceedings of the VLDB Endowment (PVLDB)}, 13(4):449--462, 2019.
@@ -733,6 +744,7 @@ We presented QuantPersist, a quantized WAL checkpointing and persistence design 
 \bibitem{ref31} Guna Prasaad, Badrish Chandramouli, and Donald Kossmann. Concurrent Prefix Recovery: Performing CPR on a Database. In \textit{Proceedings of the 2019 ACM SIGMOD International Conference on Management of Data}, pages 687--704, 2019.
 \bibitem{ref32} Joy Arulraj, Andrew Pavlo, and Subramanya R. Dulloor. Let's Talk About Storage \& Recovery Methods for Non-Volatile Memory Database Systems. In \textit{Proceedings of the 2015 ACM SIGMOD International Conference on Management of Data}, pages 707--722, 2015.
 \bibitem{ref33} Xinjing Zhou, Joy Arulraj, Andrew Pavlo, and David Cohen. Spitfire: A Three-Tier Buffer Manager for Volatile and Non-Volatile Memory. In \textit{Proceedings of the 2021 ACM SIGMOD International Conference on Management of Data}, pages 2195--2207, 2021.
+\balance
 \bibitem{ref34} Yaotian Cui, Zhiqi Wang, Renhai Chen, and Zili Shao. Decentralized, Epoch-based F2FS Journaling with Fine-grained Crash Recovery. In \textit{Proceedings of the 19th USENIX Symposium on Operating Systems Design and Implementation (OSDI)}, pages 879--895, 2025.
 \bibitem{ref35} Haowei Chen, Yiming Xiang, Zhipeng Jia, Yan Sun, Nam Sung Kim, and Emmett Witchel. Borges: A Low-Latency Distributed Shared Log on a CXL Memory/SSD Hybrid. In \textit{Proceedings of the 32nd ACM Symposium on Operating Systems Principles (SOSP)}, pages 211--228, 2026.
 \bibitem{ref37} Mingzhe Hao, Huaicheng Li, Michael Hao Tong, Chrisma Pakha, Riza O. Suminto, Cesar A. Stuardo, Andrew A. Chien, and Haryadi S. Gunawi. MittOS: Supporting Millisecond Tail Tolerance with Fast Rejecting SLO-Aware OS Interface. In \textit{Proceedings of the 26th ACM Symposium on Operating Systems Principles (SOSP)}, pages 168--183, 2017.
