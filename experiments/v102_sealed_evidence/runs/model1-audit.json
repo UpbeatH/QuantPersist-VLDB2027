@@ -1,0 +1,266 @@
+{
+  "stage": "S4-offline",
+  "archive": {
+    "bytes": 11900214,
+    "file": "model1.tar.zst",
+    "sha256": "ab4ddf824eb71e85373438e7a689c687eb8e8201c559a3f17f40a0f6bd71b47c"
+  },
+  "results": {
+    "liveness": {
+      "STEP-live-0": {
+        "writers": 7,
+        "remaining": 0
+      },
+      "STEP-live-1": {
+        "writers": 7,
+        "remaining": 0
+      },
+      "ALG1-FIX-live-0": {
+        "writers": 7,
+        "remaining": 0
+      },
+      "ALG1-FIX-live-1": {
+        "writers": 7,
+        "remaining": 0
+      },
+      "ADAPT-Q0-live-0": {
+        "writers": 7,
+        "remaining": 0
+      },
+      "ADAPT-Q0-live-1": {
+        "writers": 7,
+        "remaining": 0
+      },
+      "ADAPT-Q64-live-0": {
+        "writers": 7,
+        "remaining": 0
+      },
+      "ADAPT-Q64-live-1": {
+        "writers": 7,
+        "remaining": 0
+      },
+      "ADAPT-Q256-live-0": {
+        "writers": 7,
+        "remaining": 0
+      },
+      "ADAPT-Q256-live-1": {
+        "writers": 7,
+        "remaining": 0
+      }
+    },
+    "model": {
+      "STEP-nvme-FULL-0": {
+        "sites": 5000,
+        "partial": 4692,
+        "invalid": 0,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 0
+      },
+      "STEP-nvme-NORMAL-0": {
+        "sites": 5000,
+        "partial": 4955,
+        "invalid": 0,
+        "lost_on_readable_prefix": 25147,
+        "wal_persistence_events": 0
+      },
+      "STEP-nvme-FULL-1": {
+        "sites": 1000,
+        "partial": 982,
+        "invalid": 715,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 0
+      },
+      "STEP-dax-FULL-0": {
+        "sites": 5000,
+        "partial": 4686,
+        "invalid": 0,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 52
+      },
+      "STEP-dax-NORMAL-0": {
+        "sites": 5000,
+        "partial": 4955,
+        "invalid": 0,
+        "lost_on_readable_prefix": 25229,
+        "wal_persistence_events": 8
+      },
+      "STEP-dax-FULL-1": {
+        "sites": 1000,
+        "partial": 980,
+        "invalid": 717,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 52
+      },
+      "ALG1-FIX-nvme-FULL-0": {
+        "sites": 5000,
+        "partial": 4684,
+        "invalid": 0,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 0
+      },
+      "ALG1-FIX-nvme-NORMAL-0": {
+        "sites": 5000,
+        "partial": 4953,
+        "invalid": 0,
+        "lost_on_readable_prefix": 25147,
+        "wal_persistence_events": 0
+      },
+      "ALG1-FIX-nvme-FULL-1": {
+        "sites": 1000,
+        "partial": 984,
+        "invalid": 723,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 0
+      },
+      "ALG1-FIX-dax-FULL-0": {
+        "sites": 5000,
+        "partial": 4686,
+        "invalid": 0,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 52
+      },
+      "ALG1-FIX-dax-NORMAL-0": {
+        "sites": 5000,
+        "partial": 4955,
+        "invalid": 0,
+        "lost_on_readable_prefix": 25229,
+        "wal_persistence_events": 8
+      },
+      "ALG1-FIX-dax-FULL-1": {
+        "sites": 1000,
+        "partial": 987,
+        "invalid": 718,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 52
+      },
+      "ADAPT-Q0-nvme-FULL-0": {
+        "sites": 5000,
+        "partial": 4704,
+        "invalid": 0,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 0
+      },
+      "ADAPT-Q0-nvme-NORMAL-0": {
+        "sites": 5000,
+        "partial": 4967,
+        "invalid": 0,
+        "lost_on_readable_prefix": 26185,
+        "wal_persistence_events": 0
+      },
+      "ADAPT-Q0-nvme-FULL-1": {
+        "sites": 1000,
+        "partial": 982,
+        "invalid": 753,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 0
+      },
+      "ADAPT-Q0-dax-FULL-0": {
+        "sites": 5000,
+        "partial": 4740,
+        "invalid": 0,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 52
+      },
+      "ADAPT-Q0-dax-NORMAL-0": {
+        "sites": 5000,
+        "partial": 4959,
+        "invalid": 0,
+        "lost_on_readable_prefix": 26177,
+        "wal_persistence_events": 8
+      },
+      "ADAPT-Q0-dax-FULL-1": {
+        "sites": 1000,
+        "partial": 986,
+        "invalid": 755,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 52
+      },
+      "ADAPT-Q64-nvme-FULL-0": {
+        "sites": 5000,
+        "partial": 4721,
+        "invalid": 0,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 0
+      },
+      "ADAPT-Q64-nvme-NORMAL-0": {
+        "sites": 5000,
+        "partial": 4903,
+        "invalid": 0,
+        "lost_on_readable_prefix": 21823,
+        "wal_persistence_events": 0
+      },
+      "ADAPT-Q64-nvme-FULL-1": {
+        "sites": 1000,
+        "partial": 983,
+        "invalid": 638,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 0
+      },
+      "ADAPT-Q64-dax-FULL-0": {
+        "sites": 5000,
+        "partial": 4723,
+        "invalid": 0,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 52
+      },
+      "ADAPT-Q64-dax-NORMAL-0": {
+        "sites": 5000,
+        "partial": 4900,
+        "invalid": 0,
+        "lost_on_readable_prefix": 21813,
+        "wal_persistence_events": 8
+      },
+      "ADAPT-Q64-dax-FULL-1": {
+        "sites": 1000,
+        "partial": 977,
+        "invalid": 646,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 52
+      },
+      "ADAPT-Q256-nvme-FULL-0": {
+        "sites": 5000,
+        "partial": 4684,
+        "invalid": 0,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 0
+      },
+      "ADAPT-Q256-nvme-NORMAL-0": {
+        "sites": 5000,
+        "partial": 4953,
+        "invalid": 0,
+        "lost_on_readable_prefix": 25147,
+        "wal_persistence_events": 0
+      },
+      "ADAPT-Q256-nvme-FULL-1": {
+        "sites": 1000,
+        "partial": 984,
+        "invalid": 723,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 0
+      },
+      "ADAPT-Q256-dax-FULL-0": {
+        "sites": 5000,
+        "partial": 4686,
+        "invalid": 0,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 52
+      },
+      "ADAPT-Q256-dax-NORMAL-0": {
+        "sites": 5000,
+        "partial": 4955,
+        "invalid": 0,
+        "lost_on_readable_prefix": 25229,
+        "wal_persistence_events": 8
+      },
+      "ADAPT-Q256-dax-FULL-1": {
+        "sites": 1000,
+        "partial": 987,
+        "invalid": 718,
+        "lost_on_readable_prefix": 0,
+        "wal_persistence_events": 52
+      }
+    }
+  },
+  "sha256": "806135ed0da053edec63cfc0955a797e8e8bc337a87ffd15e4c67ebac58a5ad4",
+  "mismatches": 0
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "9d63c6204496558faf465a5537e00e4e23741e5a",
+  "matched": 527,
+  "reconciled": 30,
+  "extra_field": "drain_service_ns",
+  "replay": "S1_MANIFEST_RECONCILIATION.json",
+  "cuts": "CUT_ACCOUNTING.json",
+  "attempts": [
+    {
+      "id": "s001",
+      "script_sha": "f6f3a07536ea4dfd4f0e270382abbd72ff220affaf2e0ec0ad266b57d2d88911",
+      "status": "FAILED",
+      "reason": "Equal draws were compared including image hashes. Different images can result from the same draw. See s001.log."
+    },
+    {
+      "id": "s002",
+      "script_sha": "531ec5ebb6ee37a5a3c43b44943c68a4e77f30808619c6fbbe3285af77f248f0",
+      "status": "PASS",
+      "definition": "Compare cut index, sector choices and ACK in matching treatments. Each image digest verified separately."
+    }
+  ],
+  "run": {
+    "unit": "oskt-v102r2-serial01.service",
+    "invocation": "8d2daeb715474c2eacc49452903031a2",
+    "snapshot": "/var/tmp/oskt_v102r2_work/src05",
+    "seeds": [
+      607,
+      709,
+      811
+    ],
+    "assumptions": "Three paired seeds, five arms per E1 scenario, four per E2 distribution at 200 tx/s. Development seed 101 excluded. E1 three pins, E2 one. Supersedes earlier 4 GiB matrix. Exploratory only. No new cut generation."
+  }
+}

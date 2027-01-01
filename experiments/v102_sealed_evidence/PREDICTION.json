@@ -1,0 +1,37 @@
+{
+  "model": "s + c(Q) < 1 / rate",
+  "metric": "mean_ns_across_3_seed_means, advancing large steps",
+  "selected": "ALG1-FIX",
+  "training": {
+    "bytes": 22875098,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s2a.tar.zst",
+    "sha256": "6084b28c58a3b3d7ad310862fc458be361f9c6807beb348428cc319bcadb43f9"
+  },
+  "costs": {
+    "STEP-64": {
+      "s_ns": 558655.205204693,
+      "c_ns": 1170655.2886178861,
+      "boundary_tps": 578.2651545643117
+    },
+    "ALG1-FIX-64": {
+      "s_ns": 600324.6805304833,
+      "c_ns": 828247.18875502,
+      "boundary_tps": 699.99978405017
+    },
+    "STEP-256": {
+      "s_ns": 580070.2220608287,
+      "c_ns": 3197130.8666666667,
+      "boundary_tps": 264.7462966651031
+    },
+    "STEP-A-256": {
+      "s_ns": 607191.2018902601,
+      "c_ns": 3319005.8666666667,
+      "boundary_tps": 254.69939041229784
+    },
+    "ALG1-FIX-256": {
+      "s_ns": 578756.6560930705,
+      "c_ns": 3216841.85,
+      "boundary_tps": 263.46306080442935
+    }
+  }
+}

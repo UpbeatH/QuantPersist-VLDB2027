@@ -1,0 +1,79 @@
+{
+  "stage": "S3A",
+  "verified": 12,
+  "mismatches": 0,
+  "gate": {
+    "policy": {
+      "budget_ns": {
+        "256": 3795598.506093071,
+        "64": 1428571.8692855034
+      },
+      "diagnostic": {
+        "independent_retest": "NOT_MEASURED",
+        "kind": "piecewise linear utilization in offered rate, post hoc leave-one-gate-seed-out",
+        "tests": [
+          {
+            "absolute_relative_error": 0.042019335711823924,
+            "fit": 460.4374448440848,
+            "observed": 480.6333384465657,
+            "seed": 101
+          },
+          {
+            "absolute_relative_error": 0.026433283857039247,
+            "fit": 463.87955504161994,
+            "observed": 476.47433642698894,
+            "seed": 103
+          },
+          {
+            "absolute_relative_error": 0.06609581831980416,
+            "fit": 478.78309337986605,
+            "observed": 449.09949476627827,
+            "seed": 107
+          }
+        ]
+      },
+      "engine": "ALG1-FIX",
+      "eta": 0.9,
+      "forecast_pass": false,
+      "inputs": {
+        "PREDICTION.json": "7968c65308862dc28e88df76658b8879fa148724b01ae73c92256fab9aebf3ce",
+        "S3_AUDIT.json": "8290fade1a48808a8b6e82dc8fcf5f825ee9d048124e6df0049d5a8ba2ecd663"
+      },
+      "q": 256,
+      "rates": {
+        "234": 256,
+        "351": 64,
+        "585": 0,
+        "936": 0
+      },
+      "skip_double": false,
+      "switch_tps": 467.8501056696821,
+      "type": "rate-guided step admission with a measured utilization cap"
+    },
+    "actions": [
+      [
+        234,
+        256
+      ],
+      [
+        351,
+        64
+      ],
+      [
+        585,
+        0
+      ],
+      [
+        936,
+        0
+      ]
+    ]
+  },
+  "archive": {
+    "bytes": 6012112,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s3ad1.tar.zst",
+    "sha256": "1e7c651e3dbb54ea0779cdfbf142f9a69b79498ca618d2e886af9a856fbd106c"
+  },
+  "sha256": "8dcefa08b491c47931dd03802a4de88dc40012527e1345097245957706203ec6",
+  "readback": "PASS_READBACK"
+}

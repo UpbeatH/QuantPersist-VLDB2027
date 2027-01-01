@@ -1,0 +1,40 @@
+{
+  "stage": "S4-block",
+  "archive": {
+    "bytes": 716598,
+    "file": "block1.tar.zst",
+    "sha256": "66698211f7008a9c9a72553c811fd0e0ed3d09615b9fec4198e1b41713f3a8f2"
+  },
+  "results": {
+    "STEP-1": {
+      "total": 60,
+      "acks": 4800,
+      "validated": 48000,
+      "mid_drain": 48,
+      "all_witnesses": 60
+    },
+    "ALG1-FIX-1": {
+      "total": 60,
+      "acks": 4800,
+      "validated": 48000,
+      "mid_drain": 48,
+      "all_witnesses": 60
+    },
+    "STEP-2": {
+      "total": 60,
+      "acks": 4800,
+      "validated": 48000,
+      "mid_drain": 48,
+      "all_witnesses": 60
+    },
+    "ALG1-FIX-2": {
+      "total": 60,
+      "acks": 4800,
+      "validated": 48000,
+      "mid_drain": 48,
+      "all_witnesses": 60
+    }
+  },
+  "sha256": "806135ed0da053edec63cfc0955a797e8e8bc337a87ffd15e4c67ebac58a5ad4",
+  "mismatches": 0
+}

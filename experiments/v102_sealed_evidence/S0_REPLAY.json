@@ -1,0 +1,154 @@
+{
+  "builds": 13,
+  "restart": {
+    "STOCK": {
+      "status": "DRAINED",
+      "calls": 1,
+      "initial": 6075,
+      "final": 6075,
+      "checks": 375000
+    },
+    "BOUND": {
+      "status": "DRAINED",
+      "calls": 24,
+      "initial": 6075,
+      "final": 6075,
+      "checks": 375000
+    },
+    "BOUND+SYNC": {
+      "status": "DRAINED",
+      "calls": 24,
+      "initial": 6075,
+      "final": 6075,
+      "checks": 375000
+    },
+    "STEP": {
+      "status": "DRAINED",
+      "calls": 24,
+      "initial": 6075,
+      "final": 6075,
+      "checks": 375000
+    },
+    "STEP-A": {
+      "status": "DRAINED",
+      "calls": 24,
+      "initial": 6075,
+      "final": 6075,
+      "checks": 375000
+    },
+    "ALG1": {
+      "status": "EXPECTED_ABORT",
+      "calls": 200,
+      "initial": -1,
+      "final": -1,
+      "checks": 375000
+    },
+    "ALG1-FIX": {
+      "status": "DRAINED",
+      "calls": 24,
+      "initial": 6075,
+      "final": 6075,
+      "checks": 375000
+    },
+    "wal2": {
+      "status": "CLOSE_DRAIN_ONLY",
+      "calls": 1,
+      "initial": 6075,
+      "final": 1000,
+      "checks": 375000
+    }
+  },
+  "legacy": {
+    "status": "PASS",
+    "cells": [
+      40,
+      50,
+      80,
+      30
+    ],
+    "archive": "/mnt/pmem1_dax/oskt_qp_v99_fair_archives/v99_qp_pvldb_fair_cells.tar.zst",
+    "archive_bytes": 16887,
+    "archive_sha256": "5108e3e6314e3255c8e6a780156f3b8959da52a69bb3cddd7b617737fc950b0c",
+    "summary_sha256": "570d032f42a4eb72c0af7bb232936126135555f501f8320c43b8a18659c349cc",
+    "aggregates_checked": 1079,
+    "mismatches": 0
+  },
+  "manuscript": {
+    "git_blob": "3353216945ecbf93e04bc07de15cd5be4ac3e2ae",
+    "sha256": "ca571c98c3e1d117412e08371370369671c53799588a2224d22668dd65465da1"
+  },
+  "provenance": {
+    "counts": {
+      "NOT_TRACED": 1916,
+      "MISLABELLED": 8,
+      "MATCH": 311,
+      "UNIT_ERROR": 6,
+      "NOT_MEASURED": 5
+    },
+    "occurrences": 2246,
+    "digest": "561c25cc0a796047936adaf0ffb98b0b593d7645a3037f644ff7367b78f88159",
+    "normal_ms": 4.573539290873535,
+    "reconciled": {
+      "source_sha256": {
+        "rp3/E3B_MEDIA_ARCHIVE36_PRODUCER_AUDIT_BYTES_20261201.json": "4023416021afab51c98bbed15fc80a2c99cfe77b7c8408ba934ef59554c587aa",
+        "supplements/V12-RP3-OVERSIZED-TX-12-AND-PG64-SUMMARY/PG64_THREE_BLOCK_SUMMARY.json": "91594c75a0fa50e4be2be50a50169b357156570f80ee6c3c5d63fe49a6b4c2b3",
+        "v102/v23_rp3_4wave_trace.json": "3d53bb3f444d5236dbe1514de0bad6ea4abb769338ebafef3cbe7e4aa59c2a54"
+      },
+      "release_reduction_pct": {
+        "none": 59.263265934735784,
+        "limited": 58.9515064715921,
+        "unlimited": 61.46814503315308
+      },
+      "copy_time_ratio": {
+        "NVMe": 57.06933450466573,
+        "DAX": 65.46797628865521
+      },
+      "block_average_tps": {
+        "DAX-PMEM-WAL-ckpt0.5": 2508.3417296978073,
+        "DAX-PMEM-WAL-ckpt0.9": 2494.03321345079,
+        "NVMe-WAL-ckpt0.5": 2165.176461895882,
+        "NVMe-WAL-ckpt0.9": 2149.5460703843937
+      },
+      "pct_vs_nvme_by_completion_target": {
+        "0.5": 15.849297913641713,
+        "0.9": 16.69169431894297
+      },
+      "waves": {
+        "v23-b013.raw.tar": {
+          "seed": 11,
+          "rows": 131072,
+          "wal": "pmem-dax",
+          "n": [
+            400,
+            400,
+            400,
+            400
+          ],
+          "p99_ms": [
+            71.39999351,
+            37.96251928,
+            82.33902153,
+            80.80012398000001
+          ]
+        },
+        "v23-b014.raw.tar": {
+          "seed": 11,
+          "rows": 131072,
+          "wal": "pmem-dax",
+          "n": [
+            400,
+            400,
+            400,
+            400
+          ],
+          "p99_ms": [
+            1.12310208,
+            0.63919882,
+            1.77935549,
+            0.88269996
+          ]
+        }
+      }
+    }
+  }
+}

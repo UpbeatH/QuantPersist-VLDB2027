@@ -1,0 +1,218 @@
+[
+  {
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/S0.tar.zst",
+    "bytes": 440159,
+    "sha256": "7fcdb1c002d7224226639ae55a79008f9d32b14af437eef5911077a0a0076a84",
+    "stage": "S0",
+    "status": "SEALED",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798704637292436668
+  },
+  {
+    "bytes": 716598,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/block1.tar.zst",
+    "sha256": "66698211f7008a9c9a72553c811fd0e0ed3d09615b9fec4198e1b41713f3a8f2",
+    "stage": "S4-block",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798725888596899604
+  },
+  {
+    "bytes": 68836,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/blockq1.tar.zst",
+    "sha256": "1104807a6701eac1b7af727479c829c62f16e9c2851c2d311dad5e9cb68cbf01",
+    "stage": "S4-block",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798720329819129975
+  },
+  {
+    "bytes": 485925,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/inputs01.tar.zst",
+    "sha256": "708089f9b95510160dac2f934305dc42e1e4d4217d8a35fdd9b9c35a85f9c64e",
+    "stage": "inputs",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798734995327726023
+  },
+  {
+    "bytes": 11900214,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/model1.tar.zst",
+    "sha256": "ab4ddf824eb71e85373438e7a689c687eb8e8201c559a3f17f40a0f6bd71b47c",
+    "stage": "S4-offline",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798719707179060095
+  },
+  {
+    "bytes": 162327,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/modelq1.tar.zst",
+    "sha256": "7df82c795c7e21188aba1a57c5bd05e8cae0c6456cc671191ebb1ca8e2f23db4",
+    "stage": "S4-offline",
+    "status": "FAILED",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798718926718624821
+  },
+  {
+    "bytes": 645470,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/modelq2.tar.zst",
+    "sha256": "75d7fd0ca6ac605d014ae2e6b076e47099f3277166d0c2767adeb71356f3e1e2",
+    "stage": "S4-offline",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798719133921003025
+  },
+  {
+    "bytes": 27006703,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s1a.tar.zst",
+    "sha256": "1f8aac7798a54681636f297534bd681cd4547884f46e7bd0c4966b93d9a91311",
+    "stage": "S1",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798708812548943159
+  },
+  {
+    "bytes": 22875098,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s2a.tar.zst",
+    "sha256": "6084b28c58a3b3d7ad310862fc458be361f9c6807beb348428cc319bcadb43f9",
+    "stage": "S2",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798711742682922793
+  },
+  {
+    "bytes": 70877574,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s3a.tar.zst",
+    "sha256": "d528de7096570a7bb830aebf802495202903d1639633f40ba6f46f73c9c8be7f",
+    "stage": "S3",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798718182606020808
+  },
+  {
+    "bytes": 6012112,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s3ad1.tar.zst",
+    "sha256": "1e7c651e3dbb54ea0779cdfbf142f9a69b79498ca618d2e886af9a856fbd106c",
+    "stage": "S3A",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798718832599696061
+  },
+  {
+    "bytes": 10917209,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s5a.tar.zst",
+    "sha256": "30ccbab7f864d12ca4c270950e784ad35bc16986e068fd6d9205413727a1b195",
+    "stage": "S5",
+    "status": "FAILED",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798727258203856743
+  },
+  {
+    "bytes": 79364927,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s5b.tar.zst",
+    "sha256": "6fb01168e618ce69fe10d088d7118280d720f579505bd83cccd552cd5c18276c",
+    "stage": "S5",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798734602713939747
+  },
+  {
+    "bytes": 59679,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s5q1.tar.zst",
+    "sha256": "e7fa7a6b016b50e70d3dca5bb130b50f19427761af2aae1f21987775adcea048",
+    "stage": "S5qual",
+    "status": "FAILED",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798725952139862249
+  },
+  {
+    "bytes": 59866,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s5q2.tar.zst",
+    "sha256": "43f7ee1a6af30ae2f2c4d70b6a58067383cd7c7fcf961ece5a0ea195fab6aa6c",
+    "stage": "S5qual",
+    "status": "FAILED",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798725999336728002
+  },
+  {
+    "bytes": 326983,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s5q3.tar.zst",
+    "sha256": "1a7d47a05e9717d13bd64131cee28576c6916adcf24541ead3e3b0f7a7dcade8",
+    "stage": "S5qual",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798726109653594258
+  },
+  {
+    "bytes": 91621959,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s6ag01.tar.zst",
+    "sha256": "3b4e894f22add580a7e2b322175d9de71e6672d5a3a747436a364a4042845be5",
+    "stage": "S6A",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798742853057504850
+  },
+  {
+    "bytes": 91729288,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s6ag02.tar.zst",
+    "sha256": "a35e7d252559a8e3c2f177ed2b53be0a1671bbc87057446cf879cf5188fb244f",
+    "stage": "S6A",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798750686775030350
+  },
+  {
+    "bytes": 90710451,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s6ag03.tar.zst",
+    "sha256": "4abc2f5988a569119827b6cc5d65961f11a163e716668a57d70f1f9adabada06",
+    "stage": "S6A",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798758567241312492
+  },
+  {
+    "bytes": 2866,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s6d1.tar.zst",
+    "sha256": "2df4323b279217fe7789dd285bf319844ec3f155dd19315a2fd13a0534efe060",
+    "stage": "S6D",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798758642191273793
+  },
+  {
+    "bytes": 493280,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/s6q1.tar.zst",
+    "sha256": "a798d3a1eeba7c034e42eb5ebf50f139ea4cad95f97fb5e453388039b8752704",
+    "stage": "S6qual",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798734977211778593
+  },
+  {
+    "bytes": 31309,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/smoke01.tar.zst",
+    "sha256": "dfc8a9df4944f02e3ba6d3df0f53c0adeb2d0fe90df23082e2512e51dc6cc272",
+    "stage": "smoke",
+    "status": "FAILED",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798704796935007439
+  },
+  {
+    "bytes": 55589,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/smoke02.tar.zst",
+    "sha256": "6c1e1964b7565088200e3531a1d2acdca7b1eb3d4913585d01070698113c01ec",
+    "stage": "smoke",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798705045005004453
+  },
+  {
+    "bytes": 35799,
+    "file": "/mnt/pmem1_dax/oskt_v102_archives/verify01.tar.zst",
+    "sha256": "b9eb1502c47a0a41d2761c3df994202b9253575fff3a38488e78fef41fd3bb70",
+    "stage": "verify",
+    "status": "COMPLETE",
+    "readback": "PASS_READBACK",
+    "time_ns": 1798705113213737234
+  }
+]

@@ -1,0 +1,4370 @@
+[
+  {
+    "id": "S6A-607-16G-single-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag04",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag05",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-200-wal2",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-200-B12",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-200-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-single-0c-10s-200-fixed",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-200-wal2",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-200-fixed",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-200-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-200-B12",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-200-wal2",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-200-fixed",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-200-B12",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-single-0c-10s-200-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-200-B12",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-200-wal2",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-200-fixed",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-single-0c-10s-200-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-200-fixed",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-200-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-200-wal2",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-single-0c-10s-200-B12",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-200-wal2",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-200-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-200-B12",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-single-0c-10s-200-fixed",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-200-B12",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-200-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-200-fixed",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-200-wal2",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-200-fixed",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-200-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-200-B12",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-200-wal2",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag06",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag07",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dual-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dual-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dual-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dual-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dual-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dual-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dual-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dual-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag08",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-234-fixed",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-234-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-234-B12",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-234-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-234-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-234-wal2",
+    "stage": "S6A",
+    "group": "s6ag09",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-607-16G-dax-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-709-16G-dax-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-811-16G-dax-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-919-16G-dax-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1009-16G-dax-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1103-16G-dax-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1201-16G-dax-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-936-B12",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-936-wal2",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-936-ADAPT",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-936-fixed",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-936-STOCK-64",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6A-1301-16G-dax-0c-10s-936-STOCK-1000",
+    "stage": "S6A",
+    "group": "s6ag10",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg11",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg12",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-4G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-4G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-4G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-4G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-4G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-4G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-4G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-4G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg13",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-1c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-1c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-1c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-1c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg14",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-4c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-4c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-4c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-4c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg15",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-607-16G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-709-16G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-811-16G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-919-16G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1009-16G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1103-16G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1201-16G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-16c-10s-200-ADAPT",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-16c-10s-200-STOCK-1000",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-16c-10s-200-wal2",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6B-1301-16G-single-16c-10s-200-STOCK-64",
+    "stage": "S6B",
+    "group": "s6bg16",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-16G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-16G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-16G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-16G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-16G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-16G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-16G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-16G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-16G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-16G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg17",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-16G-single-0c-60s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-16G-single-0c-60s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-16G-single-0c-60s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-16G-single-0c-60s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-16G-single-0c-60s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-16G-single-0c-60s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-16G-single-0c-60s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-16G-single-0c-60s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-16G-single-0c-60s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-16G-single-0c-60s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-16G-single-0c-60s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-16G-single-0c-60s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-16G-single-0c-60s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-16G-single-0c-60s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-16G-single-0c-60s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-16G-single-0c-60s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-16G-single-0c-60s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-16G-single-0c-60s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-16G-single-0c-60s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-16G-single-0c-60s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-16G-single-0c-60s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-16G-single-0c-60s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-16G-single-0c-60s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-16G-single-0c-60s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg18",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-16G-single-0c-180s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-16G-single-0c-180s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-16G-single-0c-180s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-16G-single-0c-180s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-16G-single-0c-180s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-16G-single-0c-180s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-16G-single-0c-180s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-16G-single-0c-180s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-16G-single-0c-180s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-16G-single-0c-180s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-16G-single-0c-180s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-16G-single-0c-180s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-16G-single-0c-180s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-16G-single-0c-180s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-16G-single-0c-180s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-16G-single-0c-180s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-16G-single-0c-180s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-16G-single-0c-180s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-16G-single-0c-180s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-16G-single-0c-180s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-16G-single-0c-180s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-16G-single-0c-180s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-16G-single-0c-180s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-16G-single-0c-180s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg19",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-32G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-32G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-607-32G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-32G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-32G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-709-32G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-32G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-32G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-811-32G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-32G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-32G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-919-32G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-32G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-32G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1009-32G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-32G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-32G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1103-32G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-32G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-32G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1201-32G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-32G-single-0c-10s-200-STOCK-1000",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-32G-single-0c-10s-200-wal2",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  },
+  {
+    "id": "S6C-1301-32G-single-0c-10s-200-ADAPT",
+    "stage": "S6C",
+    "group": "s6cg20",
+    "status": "NOT_MEASURED",
+    "reason": "clean closeout boundary, whole matched groups only"
+  }
+]
