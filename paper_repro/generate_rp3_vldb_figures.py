@@ -247,8 +247,8 @@ def generate_fig1_motivation() -> Path:
     )
 
     y_sub = 0.020
-    fig.text(0.198, y_sub, "(a) Deployment Topologies (30 cells)", ha="center", va="bottom", fontsize=7.8)
-    fig.text(0.542, y_sub, "(b) Six-Level Dissection (36 cells)", ha="center", va="bottom", fontsize=7.8)
+    fig.text(0.198, y_sub, "(a) Deployment Topologies", ha="center", va="bottom", fontsize=7.8)
+    fig.text(0.542, y_sub, "(b) Six-Level Mechanism Dissection", ha="center", va="bottom", fontsize=7.8)
     fig.text(0.875, y_sub, "(c) Load-Dependent Step Cost", ha="center", va="bottom", fontsize=7.8)
 
     out_pdf = OUT_DIR / "fig_p3_motivation_quantum.pdf"
@@ -266,7 +266,7 @@ def generate_fig3_s6a_16gib() -> Path:
     groups = [
         ("s6ag01", "16G-single-0c-10s-468", "(a) 16.0 GiB Single-NVMe (n=8 seeds)"),
         ("s6ag02", "16G-dual-0c-10s-468", "(b) 16.0 GiB Dual-NVMe Split WAL (n=8)"),
-        ("s6ag03", "16G-dax-0c-10s-468", "(c) 16.0 GiB Optane-DAX 256M WAL (n=8)"),
+        ("s6ag03", "16G-dax-0c-10s-468", "(c) 16.0 GiB Optane-DAX WAL (n=8)"),
     ]
     # Exclude redundant QP-ADAPT (which selects Q=0 = STOCK-64 at 468 tx/s by construction)
     arm_order = [
@@ -424,7 +424,7 @@ def generate_fig4_rate_and_adapt() -> Path:
         fontsize=6.55, handlelength=1.15, borderpad=0.14, labelspacing=0.16,
     )
 
-    fig.text(0.56, 0.468, "(a) Post-Release p99 Across Offered Rates (147 cells)", ha="center", va="bottom", fontsize=7.7)
+    fig.text(0.56, 0.468, "(a) Post-Release p99 Across Arrival Rates", ha="center", va="bottom", fontsize=7.7)
     fig.text(0.56, 0.010, "(b) Static Constant-Cost Forecast vs. Conditional Step Load", ha="center", va="bottom", fontsize=7.7)
 
     out_pdf = OUT_DIR / "fig_p3_rate_and_adapt.pdf"
@@ -534,8 +534,8 @@ def generate_fig5_write_and_concurrency() -> Path:
         fontsize=6.55, handlelength=0.90, borderpad=0.14, labelspacing=0.15,
     )
 
-    fig.text(0.56, 0.455, "(a) Extent vs. Journal Writes (56 of 176 cells)", ha="center", va="bottom", fontsize=7.6)
-    fig.text(0.56, 0.010, "(b) 16-Process Short-Lived Writers (32 cells)", ha="center", va="bottom", fontsize=7.6)
+    fig.text(0.56, 0.455, "(a) Primary-SSD Extent vs. Journal Writes", ha="center", va="bottom", fontsize=7.6)
+    fig.text(0.56, 0.010, "(b) 16-Process Concurrent Short-Lived Writers", ha="center", va="bottom", fontsize=7.6)
 
     out_pdf = OUT_DIR / "fig_p3_write_and_concurrency.pdf"
     fig.savefig(out_pdf)

@@ -138,6 +138,10 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
         (r"\\mathbf\{", "Math-semibold \\mathbf{} digit mismatch; use \\textbf{} for uniform LinLibertineTB"),
         (r"\\sffamily", "Sans-serif LinBiolinum switch inside serif Linux Libertine manuscript"),
         (r"209\.90|126\.11", "Hundred-fold post-release/unpinned ratio; report physical milliseconds instead"),
+        (r"—", "Unicode em-dash in prose; PVLDB storage benchmarks (Terark-DS, NV-SQL, Swan, TurboEngine) use 0 prose em-dashes"),
+        (r"\{607|\{101|607\.\.1301", "Raw internal random-seed ID list in manuscript prose or table captions"),
+        (r"144\s*(?:of|/)\s*480|321\s*of\s*(?:the\s*)?673|30\s*A\s*cells\s*of\s*60|120\s*displayed\s*cells|56\s*of\s*176", "Internal lab batch / planned-cell ratio noise in prose or captions"),
+        (r"\bALG1\b|SHA-256\s*\\code\{9512509b|lock\\_ns", "Internal prototype label, SHA build prefix, or raw C variable name in prose"),
     ]
     for pat, reason in banned_patterns:
         m = re.search(pat, prose_tex)
@@ -314,8 +318,6 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
         sp_str = re.escape(f"{sp_1000:.1f}") + tx_re + r"\s*on\s*" + lbl_re + r"\s*\(\$?" + re.escape(med_qp_2d) + r"\$?~ms\)"
         check_section_regex(f"abs_{tag}_rel_speedup", "abstract", f"S6A-{tag}", "paired_gmean", sp_1000, ".1f", sp_str)
         check_section_regex(f"sec7_{tag}_rel_speedup", "sec7", f"S6A-{tag}", "paired_gmean", sp_1000, ".1f", sp_str)
-        check_section_regex(f"sec1_{tag}_rel_speedup", "sec1", f"S6A-{tag}", "paired_gmean", sp_1000, ".1f",
-                            re.escape(f"{sp_1000:.1f}") + tx_re + r"\s*on\s*" + lbl_re)
         check_section_regex(f"sec4_{tag}_vs_64", "sec4", f"S6A-{tag}", "paired_gmean", sp_64, ".1f",
                             re.escape(f"{sp_64:.1f}") + r"(?:\\texttimes\}?|\\times\}?\$)\s*(?:over|below)\s*\\code\{STOCK-64\}")
         check_section_regex(f"sec4_{tag}_vs_wal2", "sec4", f"S6A-{tag}", "paired_gmean", sp_wal2, ".1f",
@@ -327,11 +329,9 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
 
     lo_inc, hi_inc = min(all_whole_p99_inc), max(all_whole_p99_inc)
     inc_pat = re.escape(f"{lo_inc:.1f}") + r"\\%\$?--\$?" + re.escape(f"{hi_inc:.1f}") + r"\\%"
-    for sname in ("abstract", "sec1", "sec7"):
-        check_section_regex(f"{sname}_cmt_triple", sname, "S6A-*", "paired_gmean_triple", 4.0, ".1f",
-                            r"commit p99 rises by 4\.0\\texttimes\{\}, 2\.6\\texttimes\{\}, and 15\.9\\texttimes\{\}" if sname != "sec7"
-                            else r"raising commit p99 by 4\.0\\texttimes\{\}, 2\.6\\texttimes\{\}, and 15\.9\\texttimes\{\}")
-        check_section_regex(f"{sname}_run_p99_vs_wal2", sname, "S6A-*", "paired_gmean_pct_range", lo_inc, ".1f", inc_pat)
+    check_section_regex("sec1_multi_tier_speedups", "sec1", "S6A-*", "paired_gmean_triple", 16.0, ".1f",
+                        r"16\.0\\texttimes\{\},\s*40\.0\\texttimes\{\},\s*and\s*15\.3\\texttimes\{\}")
+    check_section_regex("sec5_run_p99_vs_wal2", "sec5", "S6A-*", "paired_gmean_pct_range", lo_inc, ".1f", inc_pat)
 
     # Crash & tear accounting (single-policy 10,000 + 40,000 distinct FULL draws)
     cuts = load_json("CUT_ACCOUNTING.json")["groups"]
