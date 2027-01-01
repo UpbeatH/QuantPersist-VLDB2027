@@ -18,15 +18,19 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
 
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{5pt plus 1pt minus 1pt}
-\setlength{\belowcaptionskip}{2pt plus 1pt minus 1pt}
-\setlength{\abovedisplayskip}{5pt plus 1.5pt minus 1.5pt}
-\setlength{\belowdisplayskip}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\dbltextfloatsep}{10pt}
+\setlength{\floatsep}{8pt}
+\setlength{\dblfloatsep}{8pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
 \setlist[itemize,enumerate]{topsep=2pt,partopsep=0pt,parsep=0pt,itemsep=1.6pt,leftmargin=*}
+\makeatletter
+\g@addto@macro\normalsize{\addtolength{\baselineskip}{0pt plus 0.45pt minus 0.12pt}}
+\makeatother
+\AtBeginDocument{\normalsize}
 \clubpenalty=150
 \widowpenalty=150
 \displaywidowpenalty=150
@@ -624,7 +628,7 @@ Table~\ref{tab:s2_ablation} isolates the contribution of each mechanism inside M
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.87\columnwidth]{figures/fig_p3_write_and_concurrency.pdf}
+\includegraphics[width=0.90\columnwidth]{figures/fig_p3_write_and_concurrency.pdf}
 \Description{Two-panel single-column plot showing primary NVMe B-tree database vs ext4 journal write attribution under uniform keys and 16-process short-lived writer concurrency latency.}
 \caption{Primary-NVMe extent vs.\ journal writes under uniform keys with split WAL (a), and 16-process concurrent short-lived writer latency ($n=8$ seeds) (b).}
 \label{fig:fig_p3_write_and_concurrency}
@@ -647,7 +651,7 @@ Table~\ref{tab:s5_s6b}B and Figure~\ref{fig:fig_p3_write_and_concurrency}(b) eva
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.87\columnwidth]{figures/fig_p3_durability_audit.pdf}
+\includegraphics[width=0.93\columnwidth]{figures/fig_p3_durability_audit.pdf}
 \Description{Two-panel single-column durability audit plot showing post-recovery 6075-frame drain liveness and single-policy QuantPersist simulated tear-draw plus dm-flakey block write-cut trial outcomes.}
 \caption{Post-crash liveness across 6,075 recovered frames (a), and \code{QuantPersist} ($Q{=}256$) simulated tear-draw plus \code{dm-flakey} write-cut audit verified by stock \code{/usr/bin/sqlite3} (b).}
 \label{fig:fig_p3_durability_audit}
