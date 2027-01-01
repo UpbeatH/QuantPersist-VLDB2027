@@ -522,6 +522,7 @@ Table~\ref{tab:r2_16g_scan_skew}A compares idle snapshots against active 16.0~Gi
 \caption{Single-NVMe 16.0~GiB active full-table scan ($3\times 10$~s pins) and Zipf~$\theta{=}0.99$ skew ($1\times 10$~s pin) at 200~tx/s across three random seeds (medians and seed ranges).}
 \label{tab:r2_16g_scan_skew}
 \footnotesize
+\renewcommand{\arraystretch}{0.95}
 \setlength{\tabcolsep}{1.5pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r@{}}
 \toprule
@@ -547,12 +548,14 @@ Frame-Clamp & 12,696 & 3.95 (3.8--4.0) & 10,963 & 1.253\texttimes\ / 1.116\textt
 
 \begin{table}[t]
 \centering
-\caption{Component ablation across six progressive \code{wal.c} builds and quantum budgets $Q \in \{256, 64\}$ (4.0~GiB B-tree, threshold 64, three seeds; \code{DB Syncs} counts \code{pDbFd} \code{xSync} calls).}
+\caption{Component ablation across six progressive \code{wal.c} builds ($Q{=}256$) and small-quantum budget ($Q{=}64$ at 200~tx/s) on a 4.0~GiB B-tree (threshold 64, three seeds; \code{Scan} is large-backlog scan time per advancing step).}
 \label{tab:s2_ablation}
 \footnotesize
-\setlength{\tabcolsep}{2.0pt}
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{1.8pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r r@{}}
 \toprule
+\multicolumn{6}{@{}l}{\textbf{A. Six-Level \code{wal.c} Mechanism Ablation ($Q{=}256$)}} \\
 \multirow{2}{*}{\textbf{Variant}} & \multicolumn{2}{c}{\textbf{Inline 200~tx/s}} & \multicolumn{2}{c}{\textbf{Inline 800~tx/s}} & \textbf{BG 250/s} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-6}
  & \textbf{Rel.\ p99} & \textbf{DB Syncs} & \textbf{Rel.\ p99} & \textbf{DB Syncs} & \textbf{Rel.\ p99} \\
@@ -564,8 +567,11 @@ BOUND+\allowbreak{}SYNC & 6.27~ms & 150 & 207.64~ms & 599 & 0.94~ms \\
 \code{Async-Hint} ($Q{=}256$) & 4.55~ms & 126 & 69.39~ms & 504 & 1.04~ms \\
 \textbf{\code{QuantPersist} ($Q{=}256$)} & \textbf{4.39~ms} & 150 & \textbf{56.89~ms} & 600 & 0.99~ms \\
 \midrule
-\code{Frame-Clamp} ($Q{=}64$) & 2.55~ms & 333 & --- & --- & --- \\
-\textbf{\code{QuantPersist} ($Q{=}64$)} & \textbf{1.73~ms} & 334 & --- & --- & --- \\
+\multicolumn{6}{@{}l}{\textbf{B. Small-Quantum Budget at Inline 200~tx/s ($Q{=}64$)}} \\
+\textbf{Variant} & \textbf{Rel.\ p99} & \textbf{DB Syncs} & \textbf{Run p99} & \textbf{Cmt p99} & \textbf{Scan} \\
+\midrule
+\code{Frame-Clamp} ($Q{=}64$) & 2.55~ms & 333 & 1.78~ms & 1.35~ms & 0.39~ms \\
+\textbf{\code{QuantPersist} ($Q{=}64$)} & \textbf{1.73~ms} & 334 & 1.78~ms & \textbf{1.25~ms} & \textbf{0.11~ms} \\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -577,7 +583,7 @@ Table~\ref{tab:s2_ablation} isolates the contribution of each mechanism inside M
 \begin{enumerate}
 \item \emph{Frame bounding and per-step sync smoothing:} At 200~tx/s ($Q = 256$), bounding \code{mxSafeFrame} alone (\code{BOUND}) lowers post-release p99 from 46.84 to 11.25~ms because deferred dirty pages still flush in one terminal sync; adding per-step \code{fdatasync} (BOUND+\allowbreak{}SYNC) lowers release p99 to 6.27~ms across 150 DB syncs (\code{Async-Hint} reaches 4.55~ms at 126 blocking syncs by sacrificing intermediate step durability).
 \item \emph{Eliminating full-tail segment re-sorting:} At 800~tx/s, repeated \code{WalIterator} tail sorting degrades \code{BOUND} (180.44~ms, 1.64\texttimes{} slower than \code{STOCK}) and BOUND+\allowbreak{}SYNC (207.64~ms, 1.96\texttimes{} slower). Clamping \code{walIteratorInit} at $T$ (\code{Frame-Clamp}) drops 800~tx/s release p99 to 71.98~ms, and replacing segment construction with direct 64-frame header scanning in \code{QuantPersist} reduces it further to \textbf{56.89~ms} (lowering amortized per-step component sum from 1.55 to 1.42~ms).
-\item \emph{Quantum budget $Q{=}64$ vs.\ $Q{=}256$ and Module~B tiering:} Shrinking $Q$ from 256 to 64 at 200~tx/s cuts \code{QuantPersist} post-release p99 from 4.39 to \textbf{1.73~ms} (vs.\ 2.55~ms on \code{Frame-Clamp}, as amortized scan cost drops from 0.39 to 0.11~ms/step) while increasing DB sync count from 150 to 334. Under idle readers on 4.0~GiB, \code{Frame-Clamp} overlaps \code{QuantPersist} across 7 of 9 arrival rates while keeping commit p99 7\%--25\% lower, confirming that \code{QuantPersist}'s primary advantage over \code{Frame-Clamp} arises under cache-evicting scans (8.9\texttimes{} in Table~\ref{tab:r2_16g_scan_skew}A) and small quanta ($Q{=}64$). Adding Module~B's Dual-NVMe split WAL further reduces 16.0~GiB post-release p99 from 6.29 to 2.35~ms (2.7\texttimes{}), whereas all six variants converge to 0.87--1.04~ms when run inside a background thread (\code{BG 250/s}).
+\item \emph{Quantum budget $Q{=}64$ vs.\ $Q{=}256$ and Module~B tiering:} Shrinking $Q$ from 256 to 64 at 200~tx/s (Table~\ref{tab:s2_ablation}B) cuts \code{QuantPersist} post-release p99 from 4.39 to \textbf{1.73~ms} (vs.\ 2.55~ms on \code{Frame-Clamp}, as amortized scan cost drops from 0.39 to 0.11~ms/step) while increasing DB sync count from 150 to 334. Under idle readers on 4.0~GiB, \code{Frame-Clamp} overlaps \code{QuantPersist} across 7 of 9 arrival rates while keeping commit p99 7\%--25\% lower, confirming that \code{QuantPersist}'s primary advantage over \code{Frame-Clamp} arises under cache-evicting scans (8.9\texttimes{} in Table~\ref{tab:r2_16g_scan_skew}A) and small quanta ($Q{=}64$). Adding Module~B's Dual-NVMe split WAL further reduces 16.0~GiB post-release p99 from 6.29 to 2.35~ms (2.7\texttimes{}), whereas all six variants converge to 0.87--1.04~ms when run inside a background thread (\code{BG 250/s}).
 \end{enumerate}
 
 \begin{figure}[!t]

@@ -200,8 +200,14 @@ tab4_ALG1-FIX_q256_c5_0,tab4:ALG1-FIX_q256:c5,rows/S2-*-ALG1-FIX.json,cell_exact
 tab4_ALG1-FIX_q256_c6_0,tab4:ALG1-FIX_q256:c6,rows/S2-*-ALG1-FIX.json,cell_exact,0.989606,0.99,PASS
 tab4_STEP_q64_c2_0,tab4:STEP_q64:c2,rows/S2-*-q64-STEP.json,cell_exact,2.553911,2.55,PASS
 tab4_STEP_q64_c3_0,tab4:STEP_q64:c3,rows/S2-*-q64-STEP.json,cell_exact,333.000000,333,PASS
+tab4_STEP_q64_c4_0,tab4:STEP_q64:c4,rows/S2-*-q64-STEP.json,cell_exact,1.782625,1.78,PASS
+tab4_STEP_q64_c5_0,tab4:STEP_q64:c5,rows/S2-*-q64-STEP.json,cell_exact,1.349276,1.35,PASS
+tab4_STEP_q64_c6_0,tab4:STEP_q64:c6,rows/S2-*-q64-STEP.json,cell_exact,0.387011,0.39,PASS
 tab4_ALG1-FIX_q64_c2_0,tab4:ALG1-FIX_q64:c2,rows/S2-*-q64-ALG1-FIX.json,cell_exact,1.734966,1.73,PASS
 tab4_ALG1-FIX_q64_c3_0,tab4:ALG1-FIX_q64:c3,rows/S2-*-q64-ALG1-FIX.json,cell_exact,334.000000,334,PASS
+tab4_ALG1-FIX_q64_c4_0,tab4:ALG1-FIX_q64:c4,rows/S2-*-q64-ALG1-FIX.json,cell_exact,1.775397,1.78,PASS
+tab4_ALG1-FIX_q64_c5_0,tab4:ALG1-FIX_q64:c5,rows/S2-*-q64-ALG1-FIX.json,cell_exact,1.251854,1.25,PASS
+tab4_ALG1-FIX_q64_c6_0,tab4:ALG1-FIX_q64:c6,rows/S2-*-q64-ALG1-FIX.json,cell_exact,0.108407,0.11,PASS
 tab_r2a_STOCK-1000_c2_0,tab_r2a:STOCK-1000:c2,v102_r2/rows/R2E1-*-A-*-STOCK-1000.json,cell_exact,42.904282,42.90,PASS
 tab_r2a_STOCK-1000_c2_1,tab_r2a:STOCK-1000:c2,v102_r2/rows/R2E1-*-A-*-STOCK-1000.json,cell_exact,30.345228,30.3,PASS
 tab_r2a_STOCK-1000_c2_2,tab_r2a:STOCK-1000:c2,v102_r2/rows/R2E1-*-A-*-STOCK-1000.json,cell_exact,46.603173,46.6,PASS

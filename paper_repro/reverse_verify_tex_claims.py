@@ -224,8 +224,10 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
             ]
             check_row_cells("tab3", f"{mtag}_{akey}", matching_rows[tidx], want_t3, 2, f"rows/S6A-*-16G-{mtag}-*-{akey}.json")
 
-    # --- Table 4 (60 cells, 3 seeds) ---
-    t4 = [ln for ln in table_lines(prose_tex, "tab:s2_ablation") if not ln.startswith("\\multirow") and not ln.startswith("& \\textbf")]
+    # --- Table 5 (tab:s2_ablation, Panel A Q=256 + Panel B Q=64, 40/40 cells populated, 0 blank cells) ---
+    t4 = [ln for ln in table_lines(prose_tex, "tab:s2_ablation")
+          if not ln.startswith("\\multirow") and not ln.startswith("& \\textbf")
+          and not ln.startswith("\\multicolumn") and not ln.startswith("\\textbf{Variant}")]
     s2_med = lambda arm_k, topo_k, fn: st.median(fn(load_json(f"rows/S2-{s}-{topo_k}-{arm_k}.json")) for s in SEEDS3)
     for rtag, akey in (("\\code{STOCK}", "STOCK"), ("\\code{BOUND}", "BOUND"), ("BOUND+", "BOUND+SYNC"),
                        ("Frame-Clamp} ($Q{=}256", "STEP"), ("Async-Hint", "STEP-A"), ("QuantPersist} ($Q{=}256", "ALG1-FIX")):
@@ -239,7 +241,9 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
         check_row_cells("tab4", f"{akey}_q64", pick_one(t4, rtag),
                         [[s2_med(akey, "A-200-q64", lambda x: x["post_p99_ms"])],
                          [s2_med(akey, "A-200-q64", lambda x: x["costs"]["syncs"])],
-                         None, None, None], 1, f"rows/S2-*-q64-{akey}.json")
+                         [s2_med(akey, "A-200-q64", lambda x: x["arrival_p99_ms"])],
+                         [s2_med(akey, "A-200-q64", lambda x: x["commit_p99_ms"])],
+                         [s2_med(akey, "A-200-q64", lambda x: (x["large"]["scan"] / x["large"]["advanced"]) / 1e6)]], 1, f"rows/S2-*-q64-{akey}.json")
 
     # --- New Table (tab:r2_16g_scan_skew): 16.0 GiB 200 tx/s Active Scan (R2E1) & Zipf 0.99 Skew (R2E2) ---
     tr2 = [ln for ln in table_lines(prose_tex, "tab:r2_16g_scan_skew") if not ln.startswith("\\textbf{Arm}") and not ln.startswith("\\multicolumn")]
