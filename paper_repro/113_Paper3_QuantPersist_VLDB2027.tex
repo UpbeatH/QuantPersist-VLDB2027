@@ -522,7 +522,6 @@ Table~\ref{tab:r2_16g_scan_skew}A compares idle snapshots against active 16.0~Gi
 \caption{Single-NVMe 16.0~GiB active full-table scan ($3\times 10$~s pins) and Zipf~$\theta{=}0.99$ skew ($1\times 10$~s pin) at 200~tx/s across three random seeds (medians and seed ranges).}
 \label{tab:r2_16g_scan_skew}
 \footnotesize
-\renewcommand{\arraystretch}{0.95}
 \setlength{\tabcolsep}{1.5pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r@{}}
 \toprule
@@ -551,7 +550,6 @@ Frame-Clamp & 12,696 & 3.95 (3.8--4.0) & 10,963 & 1.253\texttimes\ / 1.116\textt
 \caption{Component ablation across six progressive \code{wal.c} builds ($Q{=}256$) and small-quantum budget ($Q{=}64$ at 200~tx/s) on a 4.0~GiB B-tree (threshold 64, three seeds; \code{Scan} is large-backlog scan time per advancing step).}
 \label{tab:s2_ablation}
 \footnotesize
-\renewcommand{\arraystretch}{0.95}
 \setlength{\tabcolsep}{1.8pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r r@{}}
 \toprule
@@ -588,7 +586,7 @@ Table~\ref{tab:s2_ablation} isolates the contribution of each mechanism inside M
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.81\columnwidth]{figures/fig_p3_rate_and_adapt.pdf}
+\includegraphics[width=0.99\columnwidth]{figures/fig_p3_rate_and_adapt.pdf}
 \Description{Two-panel single-column plot showing post-release p99 across offered arrival rates from 50 to 1600 tx/s and unclipped static constant-cost forecast vs empirical conditional step load crossing.}
 \caption{Arrival-rate scaling across 50--1,600~tx/s (three seeds): post-release arrival p99 (a), and static constant-cost forecast (263.5~tx/s) vs.\ empirical conditional step-load crossing (467.9~tx/s) (b).}
 \label{fig:fig_p3_rate_and_adapt}
