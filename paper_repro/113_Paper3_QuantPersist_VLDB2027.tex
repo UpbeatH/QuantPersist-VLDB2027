@@ -458,32 +458,32 @@ All experiments run on a dual-socket Intel Xeon Gold~5320 server (52 cores / 104
 \setlength{\tabcolsep}{2.65pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r r r r r r r@{}}
 \toprule
-\textbf{Storage Tier} & \textbf{System Arm} & \textbf{Rate (tx/s)} & \textbf{Commit p99} & \textbf{Post-Rel.\ p99} & \textbf{Run p99} & \textbf{Run p99.9} & \textbf{Rel.\ vs.\ 1000 [95\% CI]} & \textbf{vs.\ 64} & \textbf{Exact $p$} \\
+\textbf{Storage Tier} & \textbf{System Arm} & \textbf{Rate (tx/s)} & \textbf{Commit p99} & \textbf{Post-Rel.\ p99} & \textbf{Run p99} & \textbf{Run p99.9} & \textbf{Rel.\ vs.\ 1000 [95\% CI]} & \textbf{$p$ vs.\ 1000} & \textbf{Rel.\ vs.\ 64} \\
 \midrule
 \multirow{5}{*}{\shortstack[l]{\textbf{Single-NVMe}\\(\code{ext4} Primary SSD)}}
- & \code{STOCK-1000}~\cite{ref1} & 467.95 & \textbf{0.261~ms} & 90.411~ms & 6.399~ms & 90.755~ms & 1.000\texttimes{} (Reference) & 1.026\texttimes{} & --- \\
- & \code{STOCK-64}~\cite{ref1} & 468.01 & 0.787~ms & 85.228~ms & \textbf{1.365~ms} & 87.764~ms & 0.975\texttimes{} [0.837, 1.116] & 1.000\texttimes{} & 0.71875 \\
- & \code{wal2}~\cite{ref38} & 468.01 & 0.797~ms & 76.762~ms & 1.369~ms & 81.193~ms & 0.880\texttimes{} [0.738, 1.064] & 0.903\texttimes{} & 0.26562 \\
- & \textbf{\code{QuantPersist} ($Q{=}256$)} & 468.01 & 1.060~ms & \textbf{6.288~ms} & 1.429~ms & \textbf{9.320~ms} & \textbf{0.062\texttimes} [\textbf{0.042, 0.088}] & \textbf{0.064\texttimes} & \textbf{0.00781} \\
- & \textit{\code{B12} (12~ms BG Ref.)} & \textit{468.01} & \textit{0.262~ms} & \textit{0.735~ms} & \textit{0.815~ms} & \textit{1.057~ms} & \textit{0.009\texttimes{} [0.008, 0.010]} & \textit{0.009\texttimes{}} & \textit{0.00781} \\
+ & \code{STOCK-1000}~\cite{ref1} & 467.95 & \textbf{0.261~ms} & 90.411~ms & 6.399~ms & 90.755~ms & 1.000\texttimes{} (Ref.) & Ref. & 1.026\texttimes{} \\
+ & \code{STOCK-64}~\cite{ref1} & 468.01 & 0.787~ms & 85.228~ms & \textbf{1.365~ms} & 87.764~ms & 0.975\texttimes{} [0.837, 1.116] & 0.71875 & 1.000\texttimes{} (Ref.) \\
+ & \code{wal2}~\cite{ref38} & 468.01 & 0.797~ms & 76.762~ms & 1.369~ms & 81.193~ms & 0.880\texttimes{} [0.738, 1.064] & 0.26562 & 0.903\texttimes{} \\
+ & \textbf{\code{QuantPersist} ($Q{=}256$)} & 468.01 & 1.060~ms & \textbf{6.288~ms} & 1.429~ms & \textbf{9.320~ms} & \textbf{0.062\texttimes} [\textbf{0.042, 0.088}] & \textbf{0.00781} & \textbf{0.064\texttimes} \\
+ & \textit{\code{B12} (12~ms BG Ref.)} & \textit{468.01} & \textit{0.262~ms} & \textit{0.735~ms} & \textit{0.815~ms} & \textit{1.057~ms} & \textit{0.009\texttimes{} [0.008, 0.010]} & \textit{0.00781} & \textit{0.009\texttimes{}} \\
 \midrule
 \multirow{5}{*}{\shortstack[l]{\textbf{Dual-NVMe}\\(\code{ext4} DB + \code{XFS} Log)}}
- & \code{STOCK-1000}~\cite{ref1} & 467.97 & \textbf{0.420~ms} & 97.773~ms & 6.441~ms & 102.093~ms & 1.000\texttimes{} (Reference) & 1.068\texttimes{} & --- \\
- & \code{STOCK-64}~\cite{ref1} & 468.01 & 0.801~ms & 92.177~ms & 1.452~ms & 97.073~ms & 0.936\texttimes{} [0.863, 1.010] & 1.000\texttimes{} & 0.16406 \\
- & \code{wal2}~\cite{ref38} & 468.01 & 0.813~ms & 70.547~ms & \textbf{1.393~ms} & 77.372~ms & 0.730\texttimes{} [0.693, 0.767] & 0.780\texttimes{} & 0.00781 \\
- & \textbf{\code{QuantPersist} ($Q{=}256$)} & 468.01 & 1.120~ms & \textbf{2.345~ms} & 1.500~ms & \textbf{4.875~ms} & \textbf{0.025\texttimes} [\textbf{0.023, 0.028}] & \textbf{0.027\texttimes} & \textbf{0.00781} \\
- & \textit{\code{B12} (12~ms BG Ref.)} & \textit{468.01} & \textit{0.400~ms} & \textit{0.765~ms} & \textit{0.895~ms} & \textit{1.520~ms} & \textit{0.008\texttimes{} [0.008, 0.008]} & \textit{0.008\texttimes{}} & \textit{0.00781} \\
+ & \code{STOCK-1000}~\cite{ref1} & 467.97 & \textbf{0.420~ms} & 97.773~ms & 6.441~ms & 102.093~ms & 1.000\texttimes{} (Ref.) & Ref. & 1.068\texttimes{} \\
+ & \code{STOCK-64}~\cite{ref1} & 468.01 & 0.801~ms & 92.177~ms & 1.452~ms & 97.073~ms & 0.936\texttimes{} [0.863, 1.010] & 0.16406 & 1.000\texttimes{} (Ref.) \\
+ & \code{wal2}~\cite{ref38} & 468.01 & 0.813~ms & 70.547~ms & \textbf{1.393~ms} & 77.372~ms & 0.730\texttimes{} [0.693, 0.767] & 0.00781 & 0.780\texttimes{} \\
+ & \textbf{\code{QuantPersist} ($Q{=}256$)} & 468.01 & 1.120~ms & \textbf{2.345~ms} & 1.500~ms & \textbf{4.875~ms} & \textbf{0.025\texttimes} [\textbf{0.023, 0.028}] & \textbf{0.00781} & \textbf{0.027\texttimes} \\
+ & \textit{\code{B12} (12~ms BG Ref.)} & \textit{468.01} & \textit{0.400~ms} & \textit{0.765~ms} & \textit{0.895~ms} & \textit{1.520~ms} & \textit{0.008\texttimes{} [0.008, 0.008]} & \textit{0.00781} & \textit{0.008\texttimes{}} \\
 \midrule
 \multirow{5}{*}{\shortstack[l]{\textbf{Optane-DAX}\\(Mapped \code{fsdax} \code{FULL})}}
- & \code{STOCK-1000}~\cite{ref1} & 467.96 & \textbf{0.063~ms} & 111.429~ms & 9.452~ms & 115.533~ms & 1.000\texttimes{} (Reference) & 1.039\texttimes{} & --- \\
- & \code{STOCK-64}~\cite{ref1} & 468.01 & 0.770~ms & 108.465~ms & 1.445~ms & 113.665~ms & 0.962\texttimes{} [0.901, 1.028] & 1.000\texttimes{} & 0.33594 \\
- & \code{wal2}~\cite{ref38} & 468.01 & 0.770~ms & 84.800~ms & \textbf{1.330~ms} & 93.929~ms & 0.774\texttimes{} [0.746, 0.809] & 0.804\texttimes{} & 0.00781 \\
- & \textbf{\code{QuantPersist} ($Q{=}256$)} & 468.01 & 0.998~ms & \textbf{7.096~ms} & 1.405~ms & \textbf{13.779~ms} & \textbf{0.066\texttimes} [\textbf{0.049, 0.087}] & \textbf{0.068\texttimes} & \textbf{0.00781} \\
- & \textit{\code{B12} (12~ms BG Ref.)} & \textit{468.01} & \textit{0.042~ms} & \textit{0.624~ms} & \textit{0.693~ms} & \textit{0.900~ms} & \textit{0.006\texttimes{} [0.005, 0.006]} & \textit{0.006\texttimes{}} & \textit{0.00781} \\
+ & \code{STOCK-1000}~\cite{ref1} & 467.96 & \textbf{0.063~ms} & 111.429~ms & 9.452~ms & 115.533~ms & 1.000\texttimes{} (Ref.) & Ref. & 1.039\texttimes{} \\
+ & \code{STOCK-64}~\cite{ref1} & 468.01 & 0.770~ms & 108.465~ms & 1.445~ms & 113.665~ms & 0.962\texttimes{} [0.901, 1.028] & 0.33594 & 1.000\texttimes{} (Ref.) \\
+ & \code{wal2}~\cite{ref38} & 468.01 & 0.770~ms & 84.800~ms & \textbf{1.330~ms} & 93.929~ms & 0.774\texttimes{} [0.746, 0.809] & 0.00781 & 0.804\texttimes{} \\
+ & \textbf{\code{QuantPersist} ($Q{=}256$)} & 468.01 & 0.998~ms & \textbf{7.096~ms} & 1.405~ms & \textbf{13.779~ms} & \textbf{0.066\texttimes} [\textbf{0.049, 0.087}] & \textbf{0.00781} & \textbf{0.068\texttimes} \\
+ & \textit{\code{B12} (12~ms BG Ref.)} & \textit{468.01} & \textit{0.042~ms} & \textit{0.624~ms} & \textit{0.693~ms} & \textit{0.900~ms} & \textit{0.006\texttimes{} [0.005, 0.006]} & \textit{0.00781} & \textit{0.006\texttimes{}} \\
 \bottomrule
 \end{tabular*}
 \vspace{2pt}\par
-{\raggedright\scriptsize Note: Pre-open \code{QP-ADAPT} selects $Q{=}0$ (\code{STOCK-64} path) at 468~tx/s by construction (88.156, 98.597, and 104.734~ms post-release p99). Bold highlights the best threadless value per column; Holm-adjusted $p = 0.0234$ across the three primary \code{QuantPersist} vs.\ \code{STOCK-1000} comparisons.\par}
+{\raggedright\scriptsize Note: Pre-open \code{QP-ADAPT} selects $Q{=}0$ (\code{STOCK-64} path) at 468~tx/s by construction (88.156, 98.597, and 104.734~ms post-release p99). Bold highlights the best threadless value per column; Holm-adjusted $p = 0.0234$ across the three primary \code{QuantPersist} vs.\ \code{STOCK-1000} comparisons (paired exact $p = 0.00781$ vs.\ \code{STOCK-64} on each tier).\par}
 \end{table*}
 
 \paragraph{Workloads and Datasets.}
@@ -635,9 +635,9 @@ Table~\ref{tab:s2_ablation} isolates the contribution of each mechanism inside M
 \textbf{B. 16-Process Concurrent Short-Lived Writers (200~tx/s + Scan)} \\
 \end{tabular*}\par\vspace{1pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r@{}}
-\textbf{System Arm (16 Proc)} & \textbf{Rel.\ p99} & \textbf{Run p99.9} & \textbf{Ratio vs.\ 1000} & \textbf{Exact $p$} \\
+\textbf{System Arm (16 Proc)} & \textbf{Rel.\ p99} & \textbf{Run p99.9} & \textbf{Ratio vs.\ 1000} & \textbf{$p$ vs.\ 1000} \\
 \midrule
-\code{STOCK-1000}~\cite{ref1} & 2.444~ms & 7.738~ms & 1.000\texttimes{} (Ref.) & --- \\
+\code{STOCK-1000}~\cite{ref1} & 2.444~ms & 7.738~ms & 1.000\texttimes{} (Ref.) & Ref. \\
 \textbf{\code{STOCK-64}}~\cite{ref1} & \textbf{2.196~ms} & 3.336~ms & \textbf{0.897\texttimes} & \textbf{0.00781} \\
 \textbf{\code{wal2}}~\cite{ref38} & 2.232~ms & \textbf{3.236~ms} & 0.908\texttimes{} & 0.03125 \\
 \code{QuantPersist} ($Q{=}256$) & 4.541~ms & 4.843~ms & 1.828\texttimes{} & 0.00781 \\

@@ -143,6 +143,7 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
         (r"144\s*(?:of|/)\s*480|321\s*of\s*(?:the\s*)?673|30\s*A\s*cells\s*of\s*60|120\s*displayed\s*cells|56\s*of\s*176", "Internal lab batch / planned-cell ratio noise in prose or captions"),
         (r"\bALG1\b|SHA-256\s*\\code\{9512509b|lock\\_ns", "Internal prototype label, SHA build prefix, or raw C variable name in prose"),
         (r"\\square", "QED hollow box \\square not used in PVLDB storage-engine papers (Terark-DS, TurboEngine, NV-SQL, Swan)"),
+        (r"---", "Ambiguous em-dash placeholder cell in table; write explicit Ref. instead"),
     ]
     for pat, reason in banned_patterns:
         m = re.search(pat, prose_tex)
@@ -219,8 +220,8 @@ def build_checks_and_verify(raw_tex: str) -> tuple[list[list[str]], int, int]:
                 [st.median(x["arrival_p99_ms"] for x in rmap[akey])],
                 [st.median(x["arrival_p999_ms"] for x in rmap[akey])],
                 [1.0] if akey == "STOCK-1000" else ([gmean_ratio(pvec, b1000)] + list(ci)),
-                [gmean_ratio(pvec, b64)],
                 None if akey == "STOCK-1000" else [signflip_p(pvec, b1000)],
+                [gmean_ratio(pvec, b64)],
             ]
             check_row_cells("tab3", f"{mtag}_{akey}", matching_rows[tidx], want_t3, 2, f"rows/S6A-*-16G-{mtag}-*-{akey}.json")
 
