@@ -481,8 +481,9 @@ All experiments run on a dual-socket Intel Xeon Gold~5320 server (52 cores / 104
  & \textbf{\code{QuantPersist} ($Q{=}256$)} & 468.01 & 0.998~ms & \textbf{7.096~ms} & 1.405~ms & \textbf{13.779~ms} & \textbf{0.066\texttimes} [\textbf{0.049, 0.087}] & \textbf{0.068\texttimes} & \textbf{0.00781} \\
  & \textit{\code{B12} (12~ms BG Ref.)} & \textit{468.01} & \textit{0.042~ms} & \textit{0.624~ms} & \textit{0.693~ms} & \textit{0.900~ms} & \textit{0.006\texttimes{} [0.005, 0.006]} & \textit{0.006\texttimes{}} & \textit{0.00781} \\
 \bottomrule
-\multicolumn{10}{@{}p{0.99\textwidth}@{}}{\scriptsize Note: Pre-open \code{QP-ADAPT} selects $Q{=}0$ (\code{STOCK-64} path) at 468~tx/s by construction (88.156, 98.597, and 104.734~ms post-release p99). Bold highlights the best threadless value per column; Holm-adjusted $p = 0.0234$ across the three primary \code{QuantPersist} vs.\ \code{STOCK-1000} comparisons.}
 \end{tabular*}
+\vspace{2pt}\par
+{\raggedright\scriptsize Note: Pre-open \code{QP-ADAPT} selects $Q{=}0$ (\code{STOCK-64} path) at 468~tx/s by construction (88.156, 98.597, and 104.734~ms post-release p99). Bold highlights the best threadless value per column; Holm-adjusted $p = 0.0234$ across the three primary \code{QuantPersist} vs.\ \code{STOCK-1000} comparisons.\par}
 \end{table*}
 
 \paragraph{Workloads and Datasets.}
@@ -527,9 +528,11 @@ Table~\ref{tab:r2_16g_scan_skew}A compares idle snapshots against active 16.0~Gi
 \label{tab:r2_16g_scan_skew}
 \footnotesize
 \setlength{\tabcolsep}{1.5pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r@{}}
+\begin{tabular*}{\columnwidth}{@{}l@{}}
 \toprule
-\multicolumn{5}{@{}l}{\textbf{A. Persistent Writer (A) at 200~tx/s: Idle Pin vs.\ Full-Table Scan (ms)}} \\
+\textbf{A. Persistent Writer (A) at 200~tx/s: Idle Pin vs.\ Full-Table Scan (ms)} \\
+\end{tabular*}\par\vspace{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r@{}}
 \textbf{Arm} & \textbf{Idle Rel.\ (Range)} & \textbf{Scan Rel.\ (Range)} & \textbf{Run} & \textbf{Cmt} \\
 \midrule
 STOCK-1000 & 42.90 (30.3--46.6) & 147.95 (146.1--148.3) & 15.81 & \textbf{0.590} \\
@@ -538,7 +541,11 @@ wal2 & 52.74 (50.4--53.2) & 159.16 (146.4--163.7) & 22.34 & 0.978 \\
 Frame-Clamp & 4.50 (4.2--4.6) & 37.44 (37.1--39.6) & \textbf{1.87} & 1.148 \\
 \textbf{QuantPersist} & \textbf{4.47} (4.1--4.6) & \textbf{4.28} (4.2--4.4) & 1.92 & 1.303 \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{B. Uniform vs.\ Zipf~$\theta{=}0.99$ Skew at 200~tx/s (B-Tree Pages Written)}} \\
+\end{tabular*}\par\vspace{1pt}
+\begin{tabular*}{\columnwidth}{@{}l@{}}
+\textbf{B. Uniform vs.\ Zipf~$\theta{=}0.99$ Skew at 200~tx/s (B-Tree Pages Written)} \\
+\end{tabular*}\par\vspace{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r@{}}
 \textbf{Arm} & \textbf{Unif.\ Pg} & \textbf{Zipf Rel.\ (Range)} & \textbf{Zipf Pg} & \textbf{Pg vs.\ 1000 / 64} \\
 \midrule
 STOCK-1000 & 12,692 & 26.81 (23.7--35.7) & \textbf{8,717} & 1.000\texttimes\ / 0.890\texttimes \\
@@ -555,9 +562,11 @@ Frame-Clamp & 12,696 & 3.95 (3.8--4.0) & 10,963 & 1.253\texttimes\ / 1.116\textt
 \label{tab:s2_ablation}
 \footnotesize
 \setlength{\tabcolsep}{1.8pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r r@{}}
+\begin{tabular*}{\columnwidth}{@{}l@{}}
 \toprule
-\multicolumn{6}{@{}l}{\textbf{A. Six-Level \code{wal.c} Mechanism Ablation ($Q{=}256$)}} \\
+\textbf{A. Six-Level \code{wal.c} Mechanism Ablation ($Q{=}256$)} \\
+\end{tabular*}\par\vspace{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r r@{}}
 \multirow{2}{*}{\textbf{Variant}} & \multicolumn{2}{c}{\textbf{Inline 200~tx/s}} & \multicolumn{2}{c}{\textbf{Inline 800~tx/s}} & \textbf{BG 250/s} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-6}
  & \textbf{Rel.\ p99} & \textbf{DB Syncs} & \textbf{Rel.\ p99} & \textbf{DB Syncs} & \textbf{Rel.\ p99} \\
@@ -569,7 +578,11 @@ BOUND+\allowbreak{}SYNC & 6.27~ms & 150 & 207.64~ms & 599 & 0.94~ms \\
 \code{Async-Hint} ($Q{=}256$) & 4.55~ms & 126 & 69.39~ms & 504 & 1.04~ms \\
 \textbf{\code{QuantPersist} ($Q{=}256$)} & \textbf{4.39~ms} & 150 & \textbf{56.89~ms} & 600 & 0.99~ms \\
 \midrule
-\multicolumn{6}{@{}l}{\textbf{B. Small-Quantum Budget at Inline 200~tx/s ($Q{=}64$)}} \\
+\end{tabular*}\par\vspace{1pt}
+\begin{tabular*}{\columnwidth}{@{}l@{}}
+\textbf{B. Small-Quantum Budget at Inline 200~tx/s ($Q{=}64$)} \\
+\end{tabular*}\par\vspace{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r r@{}}
 \textbf{Variant} & \textbf{Rel.\ p99} & \textbf{DB Syncs} & \textbf{Run p99} & \textbf{Cmt p99} & \textbf{Scan} \\
 \midrule
 \code{Frame-Clamp} ($Q{=}64$) & 2.55~ms & 333 & 1.78~ms & 1.35~ms & 0.39~ms \\
@@ -602,9 +615,11 @@ Table~\ref{tab:s2_ablation} isolates the contribution of each mechanism inside M
 \label{tab:s5_s6b}
 \footnotesize
 \setlength{\tabcolsep}{1.65pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r@{}}
+\begin{tabular*}{\columnwidth}{@{}l@{}}
 \toprule
-\multicolumn{5}{@{}l}{\textbf{A. Matched Write Attribution (Uniform Keys, 4 \& 12~ms BG, MiB)}} \\
+\textbf{A. Matched Write Attribution (Uniform Keys, 4 \& 12~ms BG, MiB)} \\
+\end{tabular*}\par\vspace{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r@{}}
 \textbf{Arm--Cadence--Sync} & \textbf{DB Wr.} & \textbf{Journal} & \textbf{Total} & \textbf{vs.\ Stock ($p$)} \\
 \midrule
 \code{STOCK-4-fdatasync} & 64.57 & 0.078 & 64.68 & 1.000\texttimes{} (Ref.) \\
@@ -615,7 +630,11 @@ Table~\ref{tab:s2_ablation} isolates the contribution of each mechanism inside M
 \code{STOCK-12-fsync} & 64.56 & 7.27 & 74.76 & 1.000\texttimes{} (Ref.) \\
 \code{QuantPersist-12-fsync} & 64.68 & 15.50 & 80.20 & 1.098\texttimes{} (0.0078) \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{B. 16-Process Concurrent Short-Lived Writers (200~tx/s + Scan)}} \\
+\end{tabular*}\par\vspace{1pt}
+\begin{tabular*}{\columnwidth}{@{}l@{}}
+\textbf{B. 16-Process Concurrent Short-Lived Writers (200~tx/s + Scan)} \\
+\end{tabular*}\par\vspace{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r r@{}}
 \textbf{System Arm (16 Proc)} & \textbf{Rel.\ p99} & \textbf{Run p99.9} & \textbf{Ratio vs.\ 1000} & \textbf{Exact $p$} \\
 \midrule
 \code{STOCK-1000}~\cite{ref1} & 2.444~ms & 7.738~ms & 1.000\texttimes{} (Ref.) & --- \\

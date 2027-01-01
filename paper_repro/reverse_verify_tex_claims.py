@@ -100,7 +100,7 @@ def near(printed: str, value: float) -> bool:
 
 def table_lines(prose_tex: str, label: str) -> list[str]:
     i = prose_tex.index("\\label{" + label + "}")
-    j = prose_tex.index("\\end{tabular", i)
+    j = prose_tex.index("\\end{table", i)
     blk = prose_tex[i:j]
     return [re.sub(r"\\\\\s*$", "", ln.strip()) for ln in blk.splitlines() if "&" in ln]
 
