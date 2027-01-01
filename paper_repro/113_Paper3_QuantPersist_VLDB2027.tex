@@ -36,9 +36,6 @@
 \authornote{Corresponding author.}
 \affiliation{\institution{Huazhong University of Science and Technology}\city{Wuhan}\country{China}}
 \email{wangfang@hust.edu.cn}
-\author{Dan Feng}
-\affiliation{\institution{Huazhong University of Science and Technology}\city{Wuhan}\country{China}}
-\email{dfeng@hust.edu.cn}
 \author{Zhan Shi}
 \affiliation{\institution{Huazhong University of Science and Technology}\city{Wuhan}\country{China}}
 \email{zshi@hust.edu.cn}
@@ -507,7 +504,7 @@ On line~11, \code{durableFrontier(pWal)} queries a mutex-guarded 64-slot process
 \paragraph{Keeping Progress After Recovery.}
 After an unclean shutdown, rebuilding \code{-shm} in stock \code{walIndexRecover} sets:
 \begin{equation}
-\code{pInfo->nBackfill} = 0, \qquad \code{pInfo->nBackfillAttempted} = \code{mxFrame}.
+\code{pInfo->nBackfill} = 0, \quad \code{pInfo->nBackfillAttempted} = \code{mxFrame}.
 \label{eq:recover_state}
 \end{equation}
 Stock \code{walCheckpoint} ignores \code{nBackfillAttempted}, whereas an early prototype (\code{ALG1}) treated $\code{nBackfillAttempted} > F$ as corruption and returned \code{SQLITE\_ABORT} on all 200 post-recovery PASSIVE calls. Under matching \code{aSalt} and exclusive \code{WAL\_\allowbreak{}CKPT\_\allowbreak{}LOCK} plus \code{WAL\_\allowbreak{}READ\_\allowbreak{}LOCK(0)}, $\code{nBackfillAttempted} > F$ simply reflects pre-crash or interrupted writes before WAL reset; because frames $(0, M_{\mathrm{dur}}]$ remain unrecycled, re-copying $(F, T]$ into \code{db\_fd} is idempotent while live readers consult $(F, R_r]$ in \code{-shm}. Line~12 updates $\code{nBackfillAttempted} \leftarrow \max(\code{nBackfillAttempted}, T)$ monotonically in our mainline C code, draining recovered logs in 24 steps (\S\ref{sec:eval_crash}).
