@@ -90,12 +90,12 @@ def generate_fig1_motivation() -> Path:
     assert s1["verified"] == 30 and s1["mismatches"] == 0
     assert s2["verified"] == 60 and s2["mismatches"] == 0
 
-    fig = plt.figure(figsize=(6.93, 2.48))
+    fig = plt.figure(figsize=(6.93, 2.58))
     ax_a = fig.add_axes([0.090, 0.255, 0.238, 0.565])
     ax_b = fig.add_axes([0.402, 0.255, 0.282, 0.565])
     ax_c = fig.add_axes([0.768, 0.255, 0.220, 0.565])
 
-    # Panel (a): Deployment Topologies — direct physical post-release arrival p99 (ms) + unpinned band!
+    # Panel (a): Deployment Topologies — direct physical post-release arrival p99 (ms) (clean PVLDB bars, 0 unlabeled lines)
     topos = [
         ("A (Inline)", "A"),
         ("C (1-Proc)", "C"),
@@ -107,9 +107,7 @@ def generate_fig1_motivation() -> Path:
     ya = np.arange(len(topos))
     h = 0.36
     ax_a.set_xscale("log")
-    ax_a.axvspan(1.08, 2.06, facecolor=C_BG_TEAL, alpha=0.65, zorder=0)
-    ax_a.axvline(1.22, color="#0F172A", linestyle="--", lw=0.75, zorder=2)
-    ax_a.grid(True, axis="x", which="major", zorder=1)
+    ax_a.grid(True, axis="x", which="major", zorder=0)
     ax_a.set_axisbelow(True)
 
     for idx, (_, code) in enumerate(topos):
@@ -121,16 +119,12 @@ def generate_fig1_motivation() -> Path:
                   edgecolor="#0F172A", lw=0.56, zorder=3)
         ax_a.barh(ya[idx] + h / 2, scan_med, height=h, color=C_RED_FILL, hatch="//",
                   edgecolor="#0F172A", lw=0.56, zorder=3)
-        ax_a.scatter(idle_seeds, [ya[idx] - h / 2] * len(idle_seeds),
-                     s=9, facecolor="white", edgecolor="#0F172A", lw=0.60, zorder=5)
-        ax_a.scatter(scan_seeds, [ya[idx] + h / 2] * len(scan_seeds),
-                     s=9, facecolor="white", edgecolor="#0F172A", lw=0.60, zorder=5)
 
         fmt_i = f"{idle_med:.1f}" if code in ("A", "C") else f"{idle_med:.2f}"
         fmt_s = f"{scan_med:.0f}" if code in ("A", "C") else f"{scan_med:.2f}"
-        ax_a.text(max(idle_med, max(idle_seeds)) * 1.34, ya[idx] - h / 2, fmt_i,
+        ax_a.text(idle_med * 1.18, ya[idx] - h / 2, fmt_i,
                   va="center", ha="left", fontsize=6.50, color=C_ORANGE)
-        ax_a.text(max(scan_med, max(scan_seeds)) * 1.34, ya[idx] + h / 2, fmt_s,
+        ax_a.text(scan_med * 1.18, ya[idx] + h / 2, fmt_s,
                   va="center", ha="left", fontsize=6.50, color=C_RED)
 
     ax_a.set_yticks(ya)
@@ -177,24 +171,19 @@ def generate_fig1_motivation() -> Path:
         ax_b.bar(xb[i] - wb / 2, m200, width=wb, color=c200, edgecolor="#0F172A", lw=0.56, zorder=3)
         ax_b.bar(xb[i] + wb / 2, m800, width=wb, color=c800, hatch="//" if key in ("BOUND", "BOUND+SYNC") else "",
                  edgecolor="#0F172A", lw=0.56, zorder=3)
-        ax_b.scatter([xb[i] - wb / 2] * len(s200), s200, s=9, facecolor="white", edgecolor="#0F172A", lw=0.58, zorder=5)
-        ax_b.scatter([xb[i] + wb / 2] * len(s800), s800, s=9, facecolor="white", edgecolor="#0F172A", lw=0.58, zorder=5)
-
-    m200_stock = st.median([r[0] for r in v200["STOCK"]])
-    m200_fix = st.median([r[0] for r in v200["ALG1-FIX"]])
-    s800_bs = [r[0] for r in v800["BOUND+SYNC"]]
-    m800_bs = st.median(s800_bs)
-    s800_fix = [r[0] for r in v800["ALG1-FIX"]]
-    m800_fix = st.median(s800_fix)
-    ax_b.text(xb[0] - wb / 2 - 0.05, max([r[0] for r in v200["STOCK"]]) + 5.0, f"{m200_stock:.1f}", ha="center", va="bottom", fontsize=6.95, color=C_NAVY)
-    ax_b.text(xb[2] + wb / 2, max(s800_bs) + 4.5, f"{m800_bs:.0f}", ha="center", va="bottom", fontsize=7.0, color=C_RED)
-    ax_b.text(xb[5] - wb / 2 - 0.04, max([r[0] for r in v200["ALG1-FIX"]]) + 5.0, f"{m200_fix:.1f}", ha="center", va="bottom", fontsize=7.0, color=C_TEAL)
-    ax_b.text(xb[5] + wb / 2 + 0.06, max(s800_fix) + 5.0, f"{m800_fix:.1f}", ha="center", va="bottom", fontsize=7.0, color=C_NAVY)
+        fmt200 = f"{m200:.1f}"
+        fmt800 = f"{m800:.0f}" if m800 >= 100.0 else f"{m800:.1f}"
+        col200 = C_TEAL if key == "ALG1-FIX" else "#0F172A"
+        col800 = C_RED if key in ("BOUND", "BOUND+SYNC") else C_NAVY
+        ax_b.text(xb[i] - wb / 2, m200 + 3.2, fmt200, ha="center", va="bottom",
+                  rotation=90, fontsize=6.25, color=col200)
+        ax_b.text(xb[i] + wb / 2, m800 + 3.2, fmt800, ha="center", va="bottom",
+                  rotation=90, fontsize=6.25, color=col800)
 
     ax_b.set_xticks(xb)
     ax_b.set_xticklabels([a[0] for a in arms_s2], fontsize=6.85, rotation=17, ha="right")
-    ax_b.set_ylim(0, 265.0)
-    ax_b.set_yticks([0, 75, 150, 225])
+    ax_b.set_ylim(0, 260.0)
+    ax_b.set_yticks([0, 80, 160, 240])
     ax_b.set_ylabel("Post-Release Arrival p99 (ms)", labelpad=2.0)
     ax_b.legend(
         handles=[
@@ -508,17 +497,12 @@ def generate_fig5_write_and_concurrency() -> Path:
         gd = supp["groups"][key]
         rel_med = gd["post_p99_ms"]
         p999_med = gd["arrival_p999_ms"]
-        rel_seeds = gd["release_p99_by_seed"]
-        p999_seeds = [
-            load_json(f"supplement_s6b16c/rows/S6B-{sd}-4G-single-16c-10s-200-{key}.json")["arrival_p999_ms"]
-            for sd in seeds_formal
-        ]
         ax2.bar(x2[i] - w2 / 2, rel_med, width=w2, color=col_rel, edgecolor="#0F172A", lw=0.56, zorder=3)
         ax2.bar(x2[i] + w2 / 2, p999_med, width=w2, color=C_NAVY, hatch="//", edgecolor="#0F172A", lw=0.56, zorder=3)
-        ax2.scatter([x2[i] - w2 / 2] * 8, rel_seeds, s=9, facecolor="white", edgecolor="#0F172A", lw=0.56, zorder=5)
-        ax2.scatter([x2[i] + w2 / 2] * 8, p999_seeds, s=9, facecolor="white", edgecolor="#0F172A", lw=0.56, zorder=5)
-        ax2.text(x2[i] - w2 / 2, max(rel_seeds) + 0.25, f"{rel_med:.2f}", ha="center", va="bottom", fontsize=6.8,
+        ax2.text(x2[i] - w2 / 2, rel_med + 0.18, f"{rel_med:.2f}", ha="center", va="bottom", fontsize=6.35,
                  color=C_TEAL if key == "ADAPT" else "#0F172A")
+        ax2.text(x2[i] + w2 / 2, p999_med + 0.18, f"{p999_med:.2f}", ha="center", va="bottom", fontsize=6.35,
+                 color=C_NAVY)
 
     ax2.set_xticks(x2)
     ax2.set_xticklabels([a[0] for a in arms_16c], fontsize=6.95)

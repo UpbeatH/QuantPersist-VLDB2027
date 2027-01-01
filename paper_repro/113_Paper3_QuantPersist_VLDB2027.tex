@@ -26,7 +26,7 @@
 \setlength{\belowcaptionskip}{2pt plus 1pt minus 1pt}
 \setlength{\abovedisplayskip}{5pt plus 1.5pt minus 1.5pt}
 \setlength{\belowdisplayskip}{5pt plus 1.5pt minus 1.5pt}
-\setlist[itemize,enumerate]{topsep=3pt plus 1pt minus 1pt,partopsep=0pt,parsep=1pt,itemsep=2pt,leftmargin=*}
+\setlist[itemize,enumerate]{topsep=2pt,partopsep=0pt,parsep=0pt,itemsep=1.6pt,leftmargin=*}
 \clubpenalty=150
 \widowpenalty=150
 \displaywidowpenalty=150
@@ -69,7 +69,7 @@ Existing storage engines mitigate writeback latency spikes along three main dire
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig_p3_motivation_quantum.pdf}
+\includegraphics[width=0.97\textwidth]{figures/fig_p3_motivation_quantum.pdf}
 \Description{Three-panel empirical motivation plot: (a) post-release arrival p99 in ms across five deployment topologies, (b) six-level checkpoint mechanism dissection at 200 and 800 tx/s (Q=256), and (c) load-dependent per-quantum service-time contraction.}
 \caption{Dissection of post-reader WAL checkpoint cliffs on a 4.0~GiB SQLite B-tree: deployment topology boundary (a), six-level mechanism dissection at 200 and 800~tx/s ($Q{=}256$) (b), and load-dependent step cost (c).}
 \label{fig:fig_p3_motivation_quantum}
