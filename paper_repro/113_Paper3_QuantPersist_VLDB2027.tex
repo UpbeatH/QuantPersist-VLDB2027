@@ -128,299 +128,178 @@ Why not simply cap \code{mxSafeFrame} to $F + Q$ inside stock \code{walCheckpoin
 \paragraph{Observation 3: Load-Dependent Step Cost Contraction.}
 Figure~\ref{fig:fig_p3_motivation_quantum}(c) divides cumulative large-backlog ($>1{,}024$ outstanding frames) phase times by advancing step count: as $\lambda$ increases from 200 to 400 and 800~tx/s, amortized scan, page-write, and \code{fdatasync} times drop from $(0.42, 1.47, 1.37)$~ms to $(0.21, 0.79, 0.72)$~ms and $(0.17, 0.64, 0.61)$~ms, while median enclosing commit duration drops from 3.98~ms to 2.17 and 1.89~ms. We treat the underlying hardware cause as a hypothesis not yet isolated under fixed CPU clocks: the testbed uses Linux \code{schedutil}, and draining the same 6,000-frame backlog in Table~\ref{tab:s1_topologies} takes 59.5~ms in idle-pin \code{A} versus 32.3~ms in process-spawning \code{C}, consistent with CPU P-state/C-state wakeup latency along NVMe completion paths and warmer write queues alongside cache locality. Omitting \code{\mbox{-DHAVE}\_\allowbreak{}FDATASYNC=1} also falls back to \code{fsync}, adding 14.85--15.98~KiB of \code{ext4} \code{jbd2} journal writes per B-tree sync.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\definecolor{qpcyan}{RGB}{2,132,199}
-\definecolor{qpcyanbg}{RGB}{232,245,253}
-\definecolor{qpnavy}{RGB}{18,34,60}
-\definecolor{qpstock}{RGB}{71,85,105}
-\definecolor{qpbg}{RGB}{243,246,249}
-\definecolor{qpteal}{RGB}{11,93,86}
-\definecolor{qptealbg}{RGB}{230,247,244}
-\definecolor{qpamb}{RGB}{196,98,16}
-\definecolor{qpambbg}{RGB}{254,245,235}
-\definecolor{qpred}{RGB}{153,27,27}
-\definecolor{qpredbg}{RGB}{254,242,242}
+\definecolor{stkgrey}{RGB}{100,116,139}
+\definecolor{stkfill}{RGB}{241,245,249}
+\definecolor{stkdark}{RGB}{30,41,59}
+\definecolor{qpteal}{RGB}{13,116,104}
+\definecolor{qptealbg}{RGB}{232,248,245}
+\definecolor{qpblue}{RGB}{2,119,189}
+\definecolor{qpbluebg}{RGB}{230,244,253}
+\definecolor{qpamb}{RGB}{194,94,14}
+\definecolor{qpambbg}{RGB}{254,244,232}
 
-\newcommand{\fighdr}{\rmfamily\fontsize{7.85}{9.0}\selectfont\bfseries}
-\newcommand{\figlbl}{\rmfamily\fontsize{7.15}{8.25}\selectfont}
-\newcommand{\figlblb}{\rmfamily\fontsize{7.15}{8.25}\selectfont\bfseries}
-\newcommand{\figsub}{\rmfamily\fontsize{6.60}{7.65}\selectfont}
-\newcommand{\figsubb}{\rmfamily\fontsize{6.60}{7.65}\selectfont\bfseries}
+\newcommand{\fhdr}{\rmfamily\fontsize{7.8}{8.8}\selectfont\bfseries}
+\newcommand{\flbl}{\rmfamily\fontsize{6.9}{7.9}\selectfont}
+\newcommand{\flblb}{\rmfamily\fontsize{6.9}{7.9}\selectfont\bfseries}
+\newcommand{\fsub}{\rmfamily\fontsize{6.2}{7.1}\selectfont}
+\newcommand{\fsubb}{\rmfamily\fontsize{6.2}{7.1}\selectfont\bfseries}
 
-\resizebox{0.975\textwidth}{!}{%
+\resizebox{0.99\columnwidth}{!}{%
 \begin{tikzpicture}[
-    font=\rmfamily\figlbl,
     >=Latex,
-    whitebox/.style={draw=qpstock!75, fill=white, rounded corners=2pt, line width=0.70pt, align=center, font=\rmfamily\figlblb},
-    stepbadge/.style={circle, draw=white, line width=0.75pt, fill=#1, text=white, font=\rmfamily\figlblb, inner sep=1.0pt, minimum size=12.2pt},
-    subbadge/.style={rounded corners=3.5pt, draw=white, line width=0.65pt, fill=#1, text=white, font=\rmfamily\figsubb, minimum height=0.34cm, inner xsep=3.4pt, inner ysep=1.6pt},
-    daxarrow/.style={->, dash pattern=on 4.2pt off 1.4pt on 1.1pt off 1.4pt, line width=1.18pt, color=qpcyan},
-    walarrow/.style={->, line width=1.08pt, color=qpnavy},
-    btarrow/.style={->, double=white, double distance=0.82pt, line width=0.60pt, color=qpteal},
-    initarr/.style={->, densely dashed, line width=1.05pt, color=qpamb}
+    font=\rmfamily\flbl,
+    cyl/.style={cylinder, shape border rotate=90, aspect=0.22, draw=#1, line width=0.72pt, minimum width=2.22cm, minimum height=1.08cm, align=center},
+    actor/.style={rounded corners=2.2pt, draw=stkgrey!85, fill=stkfill, line width=0.68pt, align=center}
 ]
-\useasboundingbox (-0.04, -0.02) rectangle (17.72, 6.58);
+\useasboundingbox (-0.08, -0.08) rectangle (8.84, 6.38);
 
-\draw[draw=qpnavy!65, fill=white, rounded corners=3.0pt, line width=0.85pt] (0.00, 2.54) rectangle (12.08, 6.52);
-\fill[qpnavy, rounded corners=2.2pt] (0.00, 6.14) rectangle (12.08, 6.52);
-\node[font=\fighdr, text=white] at (6.04, 6.33) {
-    User-Space SQLite Engine (Threadless Inline \& Short-Lived Connection Modes)
+\node[anchor=west, font=\flblb, text=stkdark] at (0.06, 6.14) {Page-Image WAL Stream};
+\node[anchor=west, font=\fsub, text=stkgrey] at (0.06, 5.86) {Single Stock -wal Format};
+
+\node[actor, minimum width=1.84cm, minimum height=0.60cm] (reader) at (5.82, 6.04) {
+    {\flblb\color{stkdark}MVCC Reader}\\[-1.5pt]
+    {\fsub\color{qpamb}Pins Snapshot $S$}
 };
 
-\draw[draw=qpteal!80, fill=qptealbg!45, rounded corners=2.2pt, line width=0.76pt] (0.14, 4.58) rectangle (7.48, 6.04);
-\node[anchor=west, font=\figlblb, text=qpnavy] at (0.26, 5.86) {
-    Segmented WAL Stream (wal-index: $0 \le F < T \le S \le M_{\mathrm{pub}}$)
+\node[actor, minimum width=1.82cm, minimum height=0.60cm] (writer) at (7.76, 6.04) {
+    {\flblb\color{stkdark}OLTP Writer}\\[-1.5pt]
+    {\fsub\color{qpblue}Appends Tail}
 };
 
-\draw[draw=qpteal, fill=qpteal!18, rounded corners=1.6pt, line width=0.78pt] (1.43, 5.10) rectangle (4.57, 5.73);
-\node[font=\figsubb, text=qpteal!90!black] at (3.00, 5.58) {Quantum Slice $(F, T]$};
+\fill[stkfill, draw=stkgrey!80, line width=0.6pt] (0.06, 4.76) rectangle (1.18, 5.22);
+\node[font=\fsub, text=stkgrey] at (0.62, 4.99) {Drained};
 
-\fill[qpbg, draw=qpstock!65] (0.21, 5.14) rectangle (0.81, 5.44);
-\node[font=\figsub, text=qpstock] at (0.51, 5.29) {Done};
-\fill[qpnavy!15, draw=qpnavy] (0.89, 5.14) rectangle (1.41, 5.44);
-\node[font=\figsubb, text=qpnavy] at (1.15, 5.29) {Cmt};
+\fill[qptealbg, draw=qpteal, line width=0.95pt] (1.18, 4.76) rectangle (4.98, 5.22);
+\draw[qpteal!65, line width=0.55pt] (2.12, 4.76) -- (2.12, 5.22);
+\draw[qpteal!65, line width=0.55pt] (3.06, 4.76) -- (3.06, 5.22);
+\draw[qpteal!65, line width=0.55pt] (4.02, 4.76) -- (4.02, 5.22);
+\node[font=\fsub, text=stkgrey!90!black] at (1.65, 4.99) {P4};
+\node[font=\fsubb, text=qpteal] at (2.59, 4.99) {P7};
+\node[font=\fsubb, text=qpteal] at (3.54, 4.99) {P4$'$};
+\fill[qpteal!22] (4.03, 4.77) rectangle (4.97, 5.21);
+\node[font=\fsubb, text=qpteal!90!black] at (4.50, 4.99) {Cmt};
 
-\fill[qpbg, draw=qpstock!70, densely dashed] (1.50, 5.14) rectangle (2.11, 5.44);
-\node[font=\figsub, text=qpstock!85] at (1.805, 5.29) {P4};
-\fill[white, draw=qpteal] (2.19, 5.14) rectangle (2.83, 5.44);
-\node[font=\figsubb, text=qpteal] at (2.51, 5.29) {P7};
-\fill[white, draw=qpteal] (2.91, 5.14) rectangle (3.73, 5.44);
-\node[font=\figsubb, text=qpteal] at (3.32, 5.29) {P4v2};
-\fill[qpteal!32, draw=qpteal, line width=0.80pt] (3.81, 5.14) rectangle (4.49, 5.44);
-\node[font=\figsubb, text=qpteal!90!black] at (4.15, 5.29) {Cmt};
+\draw[qpteal, line width=0.75pt] (1.20, 5.28) -- (1.20, 5.38) -- (4.96, 5.38) -- (4.96, 5.28);
+\node[font=\fsubb, text=qpteal] at (3.08, 5.54) {Quantum Slice $(F, T]$};
 
-\fill[qpamb!15, draw=qpamb] (4.64, 5.14) rectangle (5.18, 5.44);
-\node[font=\figsub, text=qpamb!90!black] at (4.91, 5.29) {P9};
-\fill[qpamb!28, draw=qpamb] (5.25, 5.14) rectangle (5.87, 5.44);
-\node[font=\figsubb, text=qpamb!90!black] at (5.56, 5.29) {Cmt};
-\fill[white, draw=qpstock!70, densely dashed] (5.94, 5.14) rectangle (6.56, 5.44);
-\node[font=\figsub, text=qpstock] at (6.25, 5.29) {Tail};
-\fill[white, draw=qpnavy] (6.63, 5.14) rectangle (7.36, 5.44);
-\node[font=\figsubb, text=qpnavy] at (6.995, 5.29) {Cmt};
+\fill[qpambbg, draw=qpamb!85, line width=0.65pt] (4.98, 4.76) rectangle (6.68, 5.22);
+\draw[qpamb!55, line width=0.5pt] (5.76, 4.76) -- (5.76, 5.22);
+\node[font=\fsub, text=qpamb!90!black] at (5.37, 4.99) {P9};
+\node[font=\fsubb, text=qpamb!90!black] at (6.22, 4.99) {Pin $S$};
 
-\draw[->, line width=0.82pt, qpnavy] (1.15, 4.91) -- (1.15, 5.11);
-\node[font=\figsubb, text=qpnavy] at (1.15, 4.72) {Frontier $F$};
-\draw[->, line width=0.90pt, qpteal] (4.15, 4.91) -- (4.15, 5.11);
-\node[font=\figsubb, text=qpteal] at (4.05, 4.72) {Target $T$};
-\draw[->, line width=0.82pt, qpamb] (5.56, 4.91) -- (5.56, 5.11);
-\node[font=\figsubb, text=qpamb] at (5.56, 4.72) {Pin $S$};
-\draw[->, line width=0.82pt, qpnavy] (6.995, 4.91) -- (6.995, 5.11);
-\node[font=\figsubb, text=qpnavy] at (6.88, 4.72) {Tail $M_{\mathrm{pub}}$};
+\fill[white, draw=qpblue!80, densely dashed, line width=0.65pt] (6.68, 4.76) rectangle (8.72, 5.22);
+\node[font=\fsub, text=qpblue!90!black] at (7.70, 4.99) {Tail Appends};
 
-\draw[draw=qpnavy!80, fill=white, rounded corners=2.0pt, line width=0.74pt] (7.62, 5.14) rectangle (10.36, 5.74);
-\node[font=\figlblb, text=qpnavy] at (8.99, 5.56) {OLTP Writers};
-\node[font=\figsub, text=qpstock!95!black] at (8.99, 5.30) {Append Page Images};
+\draw[->, stkdark, line width=0.72pt] (1.18, 4.50) -- (1.18, 4.74);
+\node[font=\fsubb, text=stkdark] at (1.18, 4.37) {$F$};
+\draw[->, qpteal, line width=0.82pt] (4.98, 4.50) -- (4.98, 4.74);
+\node[font=\fsubb, text=qpteal] at (4.98, 4.37) {$T$};
+\draw[->, qpamb, line width=0.75pt] (6.68, 4.50) -- (6.68, 4.74);
+\node[font=\fsubb, text=qpamb] at (6.68, 4.37) {$S$};
+\draw[->, stkdark, line width=0.72pt] (8.72, 4.50) -- (8.72, 4.74);
+\node[font=\fsubb, text=stkdark] at (8.56, 4.37) {$M_{\mathrm{pub}}$};
 
-\draw[draw=qpnavy!80, fill=white, rounded corners=2.0pt, line width=0.74pt] (10.48, 4.58) rectangle (11.96, 6.04);
-\node[font=\figlblb, text=qpnavy, align=center] at (11.22, 5.58) {MVCC\\[-1pt]Readers};
-\node[font=\figsub, text=qpstock!95!black, align=center] at (11.22, 4.96) {Pin $S$ \&\\[-1pt]Snapshot};
+\draw[->, qpamb, densely dashed, line width=0.85pt] (reader.south) -- (5.82, 5.24);
+\draw[->, qpblue, line width=0.92pt] (writer.south) -- (7.76, 5.24);
 
-\draw[->, densely dashed, line width=0.88pt, color=qpnavy] (10.48, 5.91) -- (7.48, 5.91);
-\node[fill=white, inner xsep=2.0pt, inner ysep=0.5pt, font=\rmfamily\fontsize{6.05}{6.80}\selectfont\bfseries, text=qpnavy] at (8.98, 5.91) {
-    wal-index Lookup
-};
+\draw[rounded corners=3pt, draw=qpteal, fill=qptealbg!55, line width=1.0pt] (0.06, 2.28) rectangle (5.42, 4.18);
+\fill[qpteal, rounded corners=2.2pt] (0.06, 3.82) rectangle (5.42, 4.18);
+\node[font=\fhdr, text=white] at (2.74, 4.00) {Bounded Quantum Checkpointer};
 
-\draw[draw=qpteal, fill=qptealbg, rounded corners=2.4pt, line width=0.92pt] (0.14, 2.62) rectangle (6.66, 4.48);
-\fill[qpteal, rounded corners=1.6pt] (0.14, 4.14) rectangle (6.66, 4.48);
-\node[font=\fighdr, text=white] at (3.40, 4.31) {
-    Module A: Bounded Quantum Checkpointer
-};
-\node[font=\figlblb, text=qpteal!90!black] at (3.40, 3.96) {
-    Inside WAL\_CKPT\_LOCK \& Slot 0 (QuantPersist)
-};
-
-\draw[draw=qpteal!85, fill=white, rounded corners=1.8pt, line width=0.68pt] (0.24, 2.70) rectangle (2.18, 3.78);
-\node[font=\figlblb, text=qpteal] at (1.21, 3.60) {1. Local Scan};
-\foreach \sx in {0.38, 0.99, 1.60} {
-    \draw[draw=qpnavy!75, fill=qpbg, line width=0.5pt] (\sx, 3.04) rectangle (\sx+0.43, 3.32);
+\foreach \sh in {0.12, 0.06, 0.00} {
+    \fill[white, draw=qpteal!85, line width=0.58pt] (0.30+\sh, 2.86+\sh) rectangle (1.42+\sh, 3.32+\sh);
 }
-\draw[->, qpteal, line width=0.72pt] (0.60, 3.36) to[bend left=24] (1.81, 3.36);
-\node[font=\figsub, text=qpstock!95!black] at (1.21, 2.86) {$64$-Frame Batch};
+\node[font=\fsubb, text=qpteal] at (0.86, 3.09) {64-Hdr};
+\node[font=\fsubb, text=stkdark, align=center] at (0.92, 2.55) {1. Batch Scan\\[-1.5pt]{\color{stkgrey}Prefetch $(F, T]$}};
 
-\draw[draw=qpteal!85, fill=white, rounded corners=1.8pt, line width=0.68pt] (2.32, 2.70) rectangle (4.32, 3.78);
-\node[font=\figlblb, text=qpteal] at (3.32, 3.60) {2. Dedup \& Sort};
-\draw[draw=qpteal, fill=qptealbg, rounded corners=1.2pt, line width=0.66pt] (2.46, 3.04) rectangle (3.32, 3.36);
-\node[font=\figlblb, text=qpteal] at (2.89, 3.20) {P4v2};
-\draw[draw=qpteal, fill=qptealbg, rounded corners=1.2pt, line width=0.66pt] (3.44, 3.04) rectangle (4.18, 3.36);
-\node[font=\figlblb, text=qpteal] at (3.81, 3.20) {P7};
-\node[font=\figsub, text=qpstock!95!black] at (3.32, 2.86) {Ascending pgno};
+\draw[->, qpteal, line width=0.92pt] (1.60, 3.12) -- (2.00, 3.12);
 
-\draw[draw=qpnavy!85, fill=white, rounded corners=1.8pt, line width=0.68pt] (4.46, 2.68) rectangle (6.56, 3.78);
-\node[font=\figlblb, text=qpnavy] at (5.51, 3.62) {3. Sync \& Publish};
-\node[font=\figsub, text=qpstock!95!black] at (5.51, 3.41) {Per-Step fdatasync};
-\draw[draw=qpteal, fill=qptealbg!75, rounded corners=1.1pt, line width=0.55pt] (4.60, 3.05) rectangle (6.42, 3.295);
-\node[font=\rmfamily\fontsize{6.00}{6.80}\selectfont\bfseries, text=qpteal] at (5.51, 3.172) {OK: $F \leftarrow T$};
-\draw[draw=qpred!80, fill=qpredbg, densely dashed, rounded corners=1.1pt, line width=0.55pt] (4.60, 2.745) rectangle (6.42, 2.99);
-\node[font=\rmfamily\fontsize{6.00}{6.80}\selectfont\bfseries, text=qpred] at (5.51, 2.867) {Err: Keep $F$};
+\fill[white, draw=qpteal, line width=0.68pt] (2.04, 2.88) rectangle (2.76, 3.34);
+\node[font=\flblb, text=qpteal] at (2.40, 3.11) {P4$'$};
+\fill[white, draw=qpteal, line width=0.68pt] (2.76, 2.88) rectangle (3.48, 3.34);
+\node[font=\flblb, text=qpteal] at (3.12, 3.11) {P7};
+\node[font=\fsubb, text=stkdark, align=center] at (2.76, 2.55) {2. Coalesce\\[-1.5pt]{\color{stkgrey}Sort by pgno}};
 
-\draw[->, line width=0.80pt, qpteal] (2.18, 3.24) -- (2.32, 3.24);
-\draw[->, line width=0.80pt, qpteal] (4.32, 3.24) -- (4.46, 3.24);
+\draw[->, qpteal, line width=0.92pt] (3.54, 3.12) -- (3.92, 3.12);
 
-\draw[draw=qpnavy, fill=qpbg, rounded corners=2.4pt, line width=0.86pt] (6.80, 2.62) rectangle (11.06, 4.48);
-\fill[qpnavy, rounded corners=1.6pt] (6.80, 4.14) rectangle (11.06, 4.48);
-\node[font=\fighdr, text=white] at (8.93, 4.31) {
-    Module B: Dual-Mode WAL VFS
+\node[diamond, aspect=1.55, draw=qpteal!90!black, fill=white, line width=0.75pt, inner sep=1.2pt, font=\fsubb, text=qpteal!90!black] (gate) at (4.60, 3.12) {Sync};
+\node[font=\fsubb, text=stkdark, align=center] at (4.60, 2.55) {3. fdatasync\\[-1.5pt]{\color{qpteal}Publish $F{\leftarrow}T$}};
+
+\draw[->, qpteal, line width=1.05pt] (3.08, 4.76) -- (3.08, 4.19);
+
+\draw[rounded corners=3pt, draw=qpblue, fill=qpbluebg!55, line width=0.95pt] (5.56, 2.28) rectangle (8.72, 4.18);
+\fill[qpblue, rounded corners=2.2pt] (5.56, 3.82) rectangle (8.72, 4.18);
+\node[font=\fhdr, text=white] at (7.14, 4.00) {Dual-Mode WAL VFS};
+
+\draw[->, qpblue, line width=0.98pt] (7.76, 4.76) -- (7.76, 4.19);
+
+\node[circle, draw=qpblue, fill=white, line width=0.75pt, inner sep=1.4pt, font=\fsubb, text=qpblue] (fork) at (7.25, 3.44) {VFS};
+
+\draw[->, qpblue, dash pattern=on 3.2pt off 1.3pt, line width=0.95pt] (fork.south west) -- (6.46, 2.94);
+\node[font=\fsubb, text=qpblue, align=center] at (6.46, 2.62) {Mapped DAX\\[-1.5pt]{\color{stkdark}CLWB+SFENCE}};
+
+\draw[->, stkdark, line width=0.90pt] (fork.south east) -- (8.04, 2.94);
+\node[font=\fsubb, text=stkdark, align=center] at (8.04, 2.62) {Split Log\\[-1.5pt]{\color{stkgrey}fdatasync}};
+
+\draw[stkgrey!85, densely dashed, line width=0.75pt] (0.04, 1.98) -- (8.72, 1.98);
+\node[fill=white, inner xsep=3pt, font=\fsubb, text=stkgrey] at (1.35, 1.98) {User / OS Boundary};
+
+\fill[stkfill, draw=stkgrey!80, rounded corners=1.8pt, line width=0.65pt] (0.24, 1.44) rectangle (5.24, 1.80);
+\node[font=\fsubb, text=stkgrey!95!black] at (2.74, 1.62) {Stock Linux VFS \& Page Cache};
+
+\fill[stkfill, draw=stkgrey!80, rounded corners=1.8pt, line width=0.65pt] (7.28, 1.44) rectangle (8.64, 1.80);
+\node[font=\fsubb, text=stkgrey!95!black] at (7.96, 1.62) {Log VFS};
+
+\node[cyl=stkgrey!90!black, fill=stkfill, minimum width=3.95cm, minimum height=1.02cm] (btcyl) at (2.74, 0.78) {};
+\node[font=\flblb, text=stkdark] at (2.74, 0.94) {Primary B-Tree NVMe SSD};
+\fill[white, draw=stkgrey!75] (1.16, 0.44) rectangle (1.76, 0.72);
+\node[font=\fsub, text=stkgrey] at (1.46, 0.58) {P1};
+\fill[qptealbg, draw=qpteal, line width=0.7pt] (1.84, 0.44) rectangle (2.64, 0.72);
+\node[font=\fsubb, text=qpteal] at (2.24, 0.58) {P4$'$};
+\fill[qptealbg, draw=qpteal, line width=0.7pt] (2.72, 0.44) rectangle (3.44, 0.72);
+\node[font=\fsubb, text=qpteal] at (3.08, 0.58) {P7};
+\fill[white, draw=stkgrey!75] (3.52, 0.44) rectangle (4.28, 0.72);
+\node[font=\fsub, text=stkgrey] at (3.90, 0.58) {P$N_T$};
+
+\fill[qpbluebg, draw=qpblue, rounded corners=1.6pt, line width=0.80pt] (5.54, 0.44) rectangle (7.10, 1.24);
+\foreach \cx in {5.68, 6.14, 6.60} {
+    \fill[qpblue!75!black, rounded corners=0.6pt] (\cx, 0.86) rectangle (\cx+0.34, 1.12);
+}
+\foreach \px in {5.64, 5.82, 6.00, 6.18, 6.36, 6.54, 6.72, 6.90} {
+    \fill[qpamb!85] (\px, 0.36) rectangle (\px+0.10, 0.44);
+}
+\node[font=\fsubb, text=qpblue!90!black] at (6.32, 0.65) {Optane DAX};
+
+\node[cyl=stkgrey!90!black, fill=stkfill, minimum width=1.42cm, minimum height=0.96cm] (logcyl) at (7.96, 0.78) {};
+\node[font=\fsubb, text=stkdark, align=center] at (7.96, 0.72) {2nd Log\\[-1.5pt]NVMe SSD};
+
+\draw[->, qpteal, line width=1.15pt] (2.74, 2.28) -- (2.74, 1.81);
+\draw[->, qpteal, line width=1.15pt] (2.74, 1.43) -- (2.74, 1.20);
+
+\draw[->, qpblue, dash pattern=on 3.4pt off 1.3pt, line width=1.08pt] (6.32, 2.28) -- (6.32, 1.25);
+
+\draw[->, stkdark, line width=0.95pt] (7.96, 2.28) -- (7.96, 1.81);
+\draw[->, stkdark, line width=0.95pt] (7.96, 1.43) -- (7.96, 1.20);
+
+\node[font=\fsub, text=stkdark] at (4.36, 0.09) {
+    {\color{stkgrey}\rule[1.2pt]{7pt}{3.8pt}} Stock SQLite / OS \quad
+    {\color{qpteal}\rule[1.2pt]{7pt}{3.8pt}} Quantum Checkpointer \quad
+    {\color{qpblue}\rule[1.2pt]{7pt}{3.8pt}} Dual-Mode WAL VFS
 };
-
-\draw[draw=qpcyan, fill=white, rounded corners=2pt, line width=0.80pt] (6.90, 2.70) rectangle (8.87, 4.06);
-\node[font=\figlblb, text=qpcyan] at (7.885, 3.87) {Mode 1: DAX};
-\draw[draw=qpcyan, fill=qpcyanbg, line width=0.58pt] (7.01, 3.38) rectangle (7.85, 3.68);
-\node[font=\figsub, text=qpcyan] at (7.43, 3.53) {Ext 0};
-\draw[draw=qpcyan, fill=white, line width=0.58pt] (7.91, 3.38) rectangle (8.75, 3.68);
-\node[font=\figsub, text=qpcyan] at (8.33, 3.53) {Ext 1};
-\node[font=\figsub, text=qpnavy] at (7.885, 3.12) {CLWB + SFENCE};
-\node[font=\figsub, text=qpstock!95!black] at (7.885, 2.86) {(FULL Mode)};
-
-\draw[draw=qpnavy!80, fill=white, rounded corners=2pt, line width=0.74pt] (8.99, 2.70) rectangle (10.96, 4.06);
-\node[font=\figlblb, text=qpnavy] at (9.975, 3.87) {Mode 2: Split};
-\draw[draw=qpnavy!80, fill=qpbg, line width=0.56pt] (9.09, 3.38) rectangle (9.58, 3.68);
-\node[font=\figsub, text=qpnavy] at (9.335, 3.53) {F1};
-\draw[draw=qpnavy!80, fill=qpbg, line width=0.56pt] (9.64, 3.38) rectangle (10.13, 3.68);
-\node[font=\figsub, text=qpnavy] at (9.885, 3.53) {F2};
-\draw[draw=qpnavy!80, fill=qpbg, line width=0.56pt] (10.19, 3.38) rectangle (10.86, 3.68);
-\node[font=\figsub, text=qpnavy] at (10.525, 3.53) {Sync};
-\node[font=\figsub, text=qpnavy] at (9.975, 3.12) {2nd NVMe SSD};
-\node[font=\figsub, text=qpstock!95!black] at (9.975, 2.86) {(fdatasync)};
-
-\draw[draw=qpamb!85, fill=qpambbg!85, densely dashed, rounded corners=3.0pt, line width=0.90pt] (12.66, 2.54) rectangle (17.68, 6.52);
-\fill[qpamb, rounded corners=2.2pt] (12.66, 6.14) rectangle (17.68, 6.52);
-\node[font=\fighdr, text=white] at (15.17, 6.33) {
-    Operational Regime Envelope
-};
-\node[font=\figsubb, text=qpamb] at (15.17, 5.93) {
-    Measured Boundaries (\S\ref{sec:design_queue} \& \S\ref{sec:discussion}) $\cdot$ Static Open
-};
-
-\draw[draw=qpnavy!80, fill=white, rounded corners=2pt, line width=0.72pt] (12.80, 4.78) rectangle (17.54, 5.70);
-\node[font=\figlblb, text=qpnavy] at (15.17, 5.50) {1. Measured Threadless Regimes};
-\fill[qptealbg, draw=qpteal, line width=0.58pt] (12.96, 4.92) rectangle (15.12, 5.26);
-\node[font=\figsubb, text=qpteal] at (14.04, 5.09) {$200$--$800$ tx/s ($1$W)};
-\fill[qpamb!28, draw=qpamb, line width=0.58pt] (15.22, 4.92) rectangle (17.38, 5.26);
-\node[font=\figsubb, text=qpamb] at (16.30, 5.09) {$\le 100$ / $16$ Proc};
-
-\draw[draw=qpteal, fill=white, rounded corners=2pt, line width=0.74pt] (12.80, 3.84) rectangle (17.54, 4.60);
-\node[font=\figlblb, text=qpteal] at (15.17, 4.42) {2. Pre-Open Policy Mapping};
-\node[font=\figsub, text=qpteal] at (13.94, 4.06) {$1$-Writer $\rightarrow$ $Q{=}256$};
-\draw[qpstock!60, line width=0.5pt] (15.10, 3.92) -- (15.10, 4.22);
-\node[font=\figsub, text=qpamb] at (16.32, 4.06) {Low/$16$P $\rightarrow$ Stock-64};
-
-\draw[draw=qpnavy!85, fill=white, rounded corners=1.8pt, line width=0.74pt] (12.80, 3.20) rectangle (17.54, 3.68);
-\node[font=\figlblb, text=qpnavy] at (15.17, 3.44) {
-    Static Open Config: Fixed $Q{=}256$
-};
-\draw[draw=qpstock!85, fill=white, densely dashed, rounded corners=1.8pt, line width=0.74pt] (12.80, 2.64) rectangle (17.54, 3.08);
-\node[font=\figlblb, text=qpstock!95!black] at (15.17, 2.86) {
-    Threads Allowed $\rightarrow$ Background B12
-};
-
-\draw[->, line width=0.80pt, qpnavy] (15.17, 4.78) -- (15.17, 4.60);
-\draw[->, line width=0.80pt, qpteal] (15.17, 3.84) -- (15.17, 3.68);
-
-\draw[draw=qpstock!80, fill=qpbg, rounded corners=2.4pt, line width=0.78pt] (0.00, 1.58) rectangle (6.66, 2.24);
-\node[whitebox, minimum width=6.32cm, minimum height=0.44cm, text=qpnavy] at (3.33, 1.91) {
-    Unmodified Linux VFS \& Page Cache (fdatasync)
-};
-
-\draw[draw=qpcyan!85, fill=qpcyanbg!75, densely dashed, rounded corners=2.2pt, line width=0.78pt] (6.78, 1.58) rectangle (9.02, 2.24);
-
-\draw[draw=qpstock!80, fill=qpbg, rounded corners=2.4pt, line width=0.78pt] (9.14, 1.58) rectangle (17.68, 2.24);
-\node[whitebox, minimum width=1.66cm, minimum height=0.44cm, text=qpnavy] at (10.08, 1.91) {
-    Log VFS
-};
-\node[whitebox, minimum width=1.34cm, minimum height=0.44cm, text=qpnavy] at (11.78, 1.91) {
-    Read VFS
-};
-\node[whitebox, minimum width=4.74cm, minimum height=0.44cm, text=qpstock!95!black] at (15.17, 1.91) {
-    Unmodified ext4 / XFS \& blk-wbt (Host OS)
-};
-
-\draw[draw=qpnavy!75, fill=qpbg, rounded corners=2.4pt, line width=0.78pt] (0.00, 0.42) rectangle (6.66, 1.42);
-\node[anchor=west, font=\figlblb, text=qpnavy] at (0.16, 1.20) {
-    Primary B-Tree NVMe SSD (Stock Format)
-};
-\draw[draw=qpstock!55, fill=white, rounded corners=1.6pt, line width=0.62pt] (0.14, 0.50) rectangle (6.52, 1.00);
-\fill[qpbg, draw=qpstock!65] (0.24, 0.56) rectangle (0.98, 0.94);
-\node[font=\figsub, text=qpstock!95!black] at (0.61, 0.75) {P1};
-\fill[qpbg, draw=qpstock!65] (1.06, 0.56) rectangle (1.80, 0.94);
-\node[font=\figsub, text=qpstock!95!black] at (1.43, 0.75) {P2};
-\fill[qptealbg, draw=qpteal, line width=0.80pt] (1.88, 0.56) rectangle (3.62, 0.94);
-\node[font=\figsubb, text=qpteal] at (2.75, 0.75) {P4 $\leftarrow$ P4v2};
-\fill[qptealbg, draw=qpteal, line width=0.80pt] (3.70, 0.56) rectangle (4.54, 0.94);
-\node[font=\figsubb, text=qpteal] at (4.12, 0.75) {P7};
-\node[font=\figlblb, text=qpstock] at (4.98, 0.75) {$\cdots$};
-\fill[qpbg, draw=qpnavy!75] (5.42, 0.56) rectangle (6.38, 0.94);
-\node[font=\figsubb, text=qpnavy] at (5.90, 0.75) {P$N_T$};
-
-\draw[draw=qpcyan, fill=qpcyanbg, rounded corners=2.4pt, line width=0.84pt] (6.78, 0.42) rectangle (9.02, 1.42);
-\node[font=\figsubb, text=qpcyan] at (7.90, 1.23) {Optane DAX Log};
-\draw[draw=qpcyan!80, fill=white, rounded corners=1.5pt, line width=0.62pt] (6.88, 0.48) rectangle (8.92, 1.05);
-\node[font=\figsubb, text=qpcyan!90!black] at (7.90, 0.89) {256M Pre-Alloc};
-\node[font=\figsub, text=qpstock!95!black] at (7.90, 0.64) {Frame-1 Reset};
-
-\draw[draw=qpnavy!75, fill=qpbg, rounded corners=2.4pt, line width=0.75pt] (9.14, 0.42) rectangle (11.12, 1.42);
-\node[font=\figsubb, text=qpnavy] at (10.13, 1.22) {Dedicated};
-\node[font=\figsubb, text=qpnavy] at (10.13, 0.93) {Log NVMe SSD};
-\node[font=\figsub, text=qpstock] at (10.13, 0.63) {Stock WAL};
-
-\draw[draw=qpnavy!75, fill=qpbg, rounded corners=2.4pt, line width=0.76pt] (11.24, 0.42) rectangle (17.68, 1.42);
-\node[font=\figlblb, text=qpnavy] at (14.46, 1.15) {
-    Primary B-Tree Read \& Crash-Equivalence Target
-};
-\node[font=\rmfamily\fontsize{6.30}{7.40}\selectfont, text=qpstock!95!black] at (14.46, 0.72) {
-    Stock In-Place Pages $\cdot$ Idempotent WAL Replay $\cdot$ Stock SQLite CLI
-};
-
-\draw[draw=qpstock!50, fill=qpbg, rounded corners=2pt, line width=0.62pt] (0.00, 0.00) rectangle (17.68, 0.36);
-\node[font=\figsub] at (8.84, 0.18) {
-    {\color{qpcyan}\rule[2pt]{4.4pt}{1.4pt}\hspace{1.3pt}\rule[2pt]{1.2pt}{1.4pt}\hspace{1.3pt}\rule[2pt]{4.4pt}{1.4pt}} \textbf{1a} Mapped fsdax WAL (FULL)\quad
-    {\color{qpnavy}\rule[2pt]{12pt}{1.4pt}} \textbf{1b} Split Log SSD \& Reads\quad
-    {\color{qpteal}\raisebox{0.8pt}{\vbox{\hrule width 12pt height 0.62pt\vskip 0.85pt\hrule width 12pt height 0.62pt}}} \textbf{2} Per-Step B-Tree Flush\quad
-    {\color{qpamb}\textbf{-- --}} \textbf{3} Pre-Open Static $Q$ Init
-};
-
-\draw[walarrow] (7.62, 5.44) -- (7.48, 5.44);
-\node[font=\figsubb, text=qpnavy] (cmtlbl) at (8.93, 4.82) {COMMIT};
-\draw[line width=1.06pt, color=qpnavy] (8.93, 5.14) -- (cmtlbl.north);
-\draw[walarrow] (cmtlbl.south) -- (8.93, 4.48);
-
-\draw[btarrow] (3.00, 4.58) -- (3.00, 4.48);
-\draw[btarrow] (3.33, 2.62) -- (3.33, 2.13);
-\draw[btarrow] (3.33, 1.69) -- (3.33, 1.42);
-\node[stepbadge=qpteal] at (2.88, 2.40) {2};
-
-\node[fill=white, draw=qpcyan, rounded corners=1.5pt, inner xsep=3.0pt, inner ysep=0.9pt, font=\rmfamily\fontsize{6.35}{7.15}\selectfont\bfseries, text=qpcyan, align=center] (daxpill) at (7.885, 1.91) {
-    Mapped fsdax\\[-1.6pt]CLWB Persist
-};
-\draw[dash pattern=on 4.2pt off 1.4pt on 1.1pt off 1.4pt, line width=1.18pt, color=qpcyan] (7.885, 2.70) -- (daxpill.north);
-\draw[daxarrow] (daxpill.south) -- (7.885, 1.42);
-\node[subbadge=qpcyan] at (7.22, 2.40) {1a};
-
-\draw[walarrow] (10.08, 2.70) -- (10.08, 2.13);
-\draw[walarrow] (10.08, 1.69) -- (10.08, 1.42);
-\node[subbadge=qpnavy] at (10.53, 2.40) {1b};
-
-\node[fill=white, draw=qpnavy!75, rounded corners=1.6pt, inner xsep=2.6pt, inner ysep=1.8pt, font=\figsubb, text=qpnavy, align=center] (rdpill) at (11.53, 3.56) {
-    DB Miss\\[-1pt]Read
-};
-\draw[line width=1.06pt, color=qpnavy] (11.53, 4.58) -- (rdpill.north);
-\draw[walarrow] (rdpill.south) -- (11.53, 2.13);
-\draw[walarrow] (11.53, 1.69) -- (11.53, 1.42);
-
-\draw[initarr] (12.66, 3.44) -- (12.08, 3.44);
-\node[stepbadge=qpamb] at (12.37, 3.84) {3};
 
 \end{tikzpicture}%
 }
-\Description{System architecture of QuantPersist showing Module A (Bounded Quantum Checkpointer inside WAL_CKPT_LOCK and Slot 0), Module B (Dual-Mode WAL VFS with pre-allocated mapped fsdax CLWB+SFENCE under FULL mode and Dual-NVMe split WAL), and the Operational Regime Envelope.}
-\caption{QuantPersist across user-space SQLite, unmodified Linux, and storage tiers: bounded local-scan quantum backfill inside \code{WAL\_\allowbreak{}CKPT\_\allowbreak{}LOCK} (Module A, \S\ref{sec:design_quantum}--\S\ref{sec:design_crash}), dual-mode WAL VFS (Module B, \S\ref{sec:design_vfs}), and operational regime boundaries (\S\ref{sec:design_queue}).}
+\Description{Single-column architecture of QuantPersist showing the segmented WAL stream with Quantum Slice (F, T] and reader pin S, Bounded Quantum Checkpointer (64-header batch scan, page coalescing, per-step fdatasync), and Dual-Mode WAL VFS (mapped fsdax CLWB+SFENCE bypassing OS VFS to Optane DAX vs. split Log VFS to a second NVMe SSD).}
+\caption{Architecture of QuantPersist. Dimmed grey elements reuse stock SQLite and Linux components.}
 \label{fig:p3_arch}
-\end{figure*}
+\end{figure}
 
 \section{System Design}
 \label{sec:design}
 
-Figure~\ref{fig:p3_arch} presents QuantPersist across user-space SQLite and unmodified Linux storage tiers while preserving byte-identical SQLite B-tree and WAL files. Inside \code{WAL\_\allowbreak{}CKPT\_\allowbreak{}LOCK}, the Bounded Quantum Checkpointer (Module~A, \S\ref{sec:design_quantum}--\S\ref{sec:design_crash}) scans only a local frame slice $(F, T]$ below reader pin $S$, deduplicates and sorts modified page numbers, flushes dirty B-tree pages via per-step \code{fdatasync} before publishing $F \leftarrow T$ (Path~2; preserving $F$ on any error), and drains post-recovery backlogs idempotently across \code{nBackfillAttempted}. On the commit path, the Dual-Mode WAL VFS (Module~B, \S\ref{sec:design_vfs}) optionally separates WAL writes onto either a pre-allocated \code{fsdax} mapping persisted with user-space \code{CLWB}+\code{SFENCE} under \code{synchronous=FULL} (Path~1a) or a second NVMe SSD (Path~1b), configured before database open according to the arrival-rate and concurrency envelope in \S\ref{sec:design_queue} (Path~3).
+Figure~\ref{fig:p3_arch} illustrates QuantPersist across user-space SQLite and unmodified Linux storage tiers while preserving byte-identical SQLite B-tree and single-WAL files. Inside \code{WAL\_\allowbreak{}CKPT\_\allowbreak{}LOCK}, the Bounded Quantum Checkpointer (\S\ref{sec:design_quantum}--\S\ref{sec:design_crash}) scans only a local frame slice $(F, T]$ below reader pin $S$ in 64-header batches, coalesces and sorts surviving page numbers, flushes dirty B-tree pages via per-step \code{fdatasync} before publishing $F \leftarrow T$ (preserving $F$ on any error), and drains post-recovery backlogs idempotently across \code{nBackfillAttempted}. On the commit path, the Dual-Mode WAL VFS (\S\ref{sec:design_vfs}) optionally isolates WAL appends onto either a pre-allocated \code{fsdax} mapping persisted with user-space \code{CLWB}+\code{SFENCE} under \code{synchronous=FULL} (bypassing the OS page cache) or a dedicated second NVMe SSD, deployed within the arrival-rate and concurrency boundaries in \S\ref{sec:design_queue}.
 
 \subsection{Bounded Quantum WAL Backfill}
 \label{sec:design_quantum}
@@ -439,11 +318,11 @@ To separate essential mechanisms from secondary design choices, we construct six
 \centering
 \begin{minipage}{\columnwidth}
 \hrule height 0.8pt
-\vspace{2.5pt}
-{\footnotesize\textbf{Algorithm 1:} Bounded Quantum Checkpointing Step (\code{QuantPersist})}
-\vspace{2pt}
+\kern 2.2pt
+{\footnotesize\textbf{Algorithm 1:} Bounded Quantum Checkpointing Step (\code{QuantPersist})\par}
+\kern 2.0pt
 \hrule height 0.45pt
-\vspace{2.5pt}
+\kern 2.2pt
 {\footnotesize\rmfamily\raggedright
 \textbf{Require:} Exclusive \code{WAL\_\allowbreak{}CKPT\_\allowbreak{}LOCK} \& \code{WAL\_\allowbreak{}READ\_\allowbreak{}LOCK(0)}, $\code{bChg}{=}0$, watermarks $(F, S)$, budget $1 \le Q \le 1{,}024$, live \code{-shm} header \code{live}.\\
 \textbf{Ensure:} Status $\mathit{rc}$; \code{nBackfill} advances to $T$ iff \code{pDbFd} sync succeeds.\\[2pt]
@@ -465,7 +344,7 @@ To separate essential mechanisms from secondary design choices, we construct six
 16:\ $\mathit{rc}\leftarrow\code{sqlite3OsSync}(\code{pDbFd})$;\ \textbf{if} $\mathit{rc}\neq\code{OK}$ \textbf{goto} \textsc{Cleanup}\\
 17:\ $\code{AtomicStore}(\&\code{pInfo->nBackfill},\, T)$\\
 18:\ \textsc{Cleanup}:\ \textbf{if} $\mathit{started}$ notify \code{FCNTL\_CKPT\_DONE}; free buffers (\emph{keep} $F$ on error); \textbf{return} $\mathit{rc}$ to outer lock release\par}
-\vspace{2.5pt}
+\kern 2.2pt
 \hrule height 0.8pt
 \end{minipage}
 \Description{Pseudocode for Algorithm 1: Bounded Quantum Checkpointing Step (QuantPersist) matching the compiled C control flow.}
@@ -500,18 +379,19 @@ Stock \code{walCheckpoint} ignores \code{nBackfillAttempted}, whereas an unfixed
 
 \begin{table}[t]
 \centering
-\caption{Same-generation error and crash windows prior to frame-1 WAL reset (\code{QuantPersist}).}
+\caption{Same-generation error and crash windows prior to frame-1 WAL reset (\code{QuantPersist}; $A = \code{nBackfillAttempted}$).}
 \label{tab:p3_crash}
 \footnotesize
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabularx}{\columnwidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}l >{\raggedright\arraybackslash}p{0.27\columnwidth} >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Window} & \textbf{B-Tree / \code{-shm} State} & \textbf{Error / Crash Outcome} \\
 \midrule
-W1: Scan & Prior state ($\code{Attempted}\ge F$); $\code{nBackfill}=F$ & Read/corrupt error keeps $F$; crash rebuilds \code{-shm} from frame 1..$M_{\mathrm{dur}}$. \\
-W2: WAL sync & Prior state; WAL synced through $T$ & Sync error exits at \textsc{Cleanup}; no new \code{pDbFd} writes before WAL durability. \\
-W3: DB write & Partial $(F, T]$; $\code{Attempted}\ge T$, $\code{nBackfill}=F$ & Write/sync error keeps $F$; crash replays frame 1..$M_{\mathrm{dur}}$ over partial pages. \\
-W4: Publish & Synced $(F, T]$; $\code{nBackfill}\in\{F, T\}$ & Restart rebuilds \code{-shm} from frame 1..$M_{\mathrm{dur}}$ ($\code{nBackfill}=0$) and re-drains idempotently. \\
+W1: Scan & Prior B-tree ($A \ge F$); $\code{nBackfill} = F$ & Read or header error keeps $F$; crash rebuilds \code{-shm} from frame $1..M_{\mathrm{dur}}$. \\
+W2: WAL sync & Prior B-tree; WAL synced through $T$ & Sync error exits at \textsc{Cleanup} before issuing any \code{pDbFd} page writes. \\
+W3: DB write & Partial $(F, T]$; $A \ge T$, $\code{nBackfill} = F$ & Write or sync error keeps $F$; crash replays frame $1..M_{\mathrm{dur}}$ over partial pages. \\
+W4: Publish & Synced $(F, T]$; $\code{nBackfill} \in \{F, T\}$ & Restart rebuilds \code{-shm} ($\code{nBackfill} = 0$) and re-drains idempotently. \\
 \bottomrule
 \end{tabularx}
 \end{table}
