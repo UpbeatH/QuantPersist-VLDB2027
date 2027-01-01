@@ -1,4 +1,4 @@
-# QuantPersist: Dissecting and Bounding Post-Reader WAL Checkpoint Steps in Threadless SQLite Deployments
+# QuantPersist: Quantized WAL Persistence for Bounded-Latency Checkpointing in Embedded SQLite
 
 Public source code, experimental data, independent recomputation scripts, fault-injection auditors, and figure generation scripts for **QuantPersist** (PVLDB Vol. 20).
 
@@ -10,7 +10,7 @@ Public source code, experimental data, independent recomputation scripts, fault-
 - `src/v102_r2_harness/`: 16.0 GiB `200 tx/s` active-scan (`R2E1`, 60 cells) and Knuth-permuted Zipf `0.99` key-skew (`R2E2`, 24 cells) runner (`measure.c`, `panel.py`) and independent archive replay auditor (`recompute_r2.py`, `cut_replay.py`).
 - `experiments/v102_sealed_evidence/` & `experiments/v102_r2_sealed_evidence/`: All 673 bare-metal per-cell JSON summaries (589 primary `v102` + 84 `v102_r2` 16.0 GiB scan/skew cells), per-stage independent audit JSONs (`S0.json`, `S1_AUDIT.json`, `S1_MANIFEST_RECONCILIATION.json`, `S2_AUDIT.json`, `S3_AUDIT.json`, `S5_AUDIT.json`, `CONTRASTS.json`, `CUT_ACCOUNTING.json`, `REPLAY.json`), 110,000-draw tear model audit (`runs/model1-audit.json`), and 240-trial `dm-flakey` audit (`runs/block1-audit.json`).
 - `verification_checks/`: Standalone Python verification scripts for the Proposition 2 step bound (`prop2_exact_bound.py`), Zipfian hot-page write amplification model (`zipf_pages.py`), two-connection `fsdax` `NORMAL` vs. `FULL` durability check (`dax_two_connections.py`), and file-level dirty-sector tear accounting (`cut_accounting.py`).
-- `paper_repro/`: 100% archive-driven vector figure generator (`generate_rp3_vldb_figures.py`, `venue_fonts.py`) and full-table cell-by-cell TeX-to-JSON claim verifier (`reverse_verify_tex_claims.py`, `reverse_claims_v102.csv` — 372/372 claims verified, 11/11 fault-injection mutations rejected).
+- `paper_repro/`: 100% archive-driven vector figure generator (`generate_rp3_vldb_figures.py`, `venue_fonts.py`) and full-table cell-by-cell TeX-to-JSON claim verifier (`reverse_verify_tex_claims.py`, `reverse_claims_v102.csv` — 358/358 claims verified, 11/11 fault-injection mutations rejected).
 
 ## Quick Reproduction of Figures & Manuscript Claims (No Special Hardware Required)
 
